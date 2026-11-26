@@ -1,73 +1,57 @@
-import Link from 'next/link'
-import { Layers, Server, Monitor, Smartphone, Brain } from 'lucide-react'
-import services from '@/data/services.json'
-import { LucideIcon } from 'lucide-react'
+'use client'
 
-const iconMap: Record<string, LucideIcon> = {
-  layers: Layers,
-  server: Server,
-  monitor: Monitor,
-  smartphone: Smartphone,
-  brain: Brain,
-}
+import Link from 'next/link'
+import { useState } from 'react'
+import { Plus } from 'lucide-react'
+import services from '@/data/services.json'
 
 export default function Services() {
+  const [open, setOpen] = useState(0)
+
   return (
-    <section id="services" className="py-24 bg-[var(--color-background)]">
-      <div className="max-w-6xl mx-auto px-6">
-
-        {/* Header */}
-        <div className="flex flex-col gap-2 mb-12">
-          <span className="text-sm uppercase tracking-widest text-[var(--color-accent)] font-medium">
-            Services
-          </span>
-          <h2 className="font-heading text-4xl font-bold text-[var(--color-primary)]">
-            What I Can Do For You
-          </h2>
-          <p className="text-[var(--color-text-muted)] max-w-xl mt-2 leading-relaxed">
-            Whether you need a full product built from scratch or a specific layer handled with precision — I'm available for freelance and contract work.
-          </p>
+    <section id="services" className="bg-[var(--color-surface)] py-20 md:py-28">
+      <div className="wrap flex flex-col gap-9">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col gap-3.5">
+            <p className="eyebrow">Services · open for contract work</p>
+            <h2 className="h-lg">What I can build for you.</h2>
+          </div>
+          <p className="max-w-[40ch] text-[var(--color-text-muted)]">A full product from scratch, or one layer handled with precision.</p>
         </div>
-
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service) => {
-            const Icon = iconMap[service.icon]
+        <div className="border-t border-[var(--color-line-strong)]">
+          {services.map((s, i) => {
+            const isOpen = open === i
+            const id = `service-${s.id}`
             return (
-              <div
-                key={service.id}
-                className="bg-white rounded-2xl p-6 flex flex-col gap-4 border border-gray-100 hover:border-[var(--color-primary)] hover:shadow-sm transition-all group"
-              >
-                {/* Icon */}
-                <div className="w-12 h-12 rounded-xl bg-[var(--color-surface)] flex items-center justify-center group-hover:bg-[var(--color-primary)] transition-colors">
-                  <Icon
-                    size={22}
-                    className="text-[var(--color-primary)] group-hover:text-white transition-colors"
-                  />
-                </div>
-
-                {/* Title */}
-                <h3 className="font-heading text-xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors">
-                  {service.title}
+              <div key={s.id} className="border-b border-[var(--color-line-strong)]">
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={id}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    className="grid w-full grid-cols-[40px_1fr_auto] items-center gap-4 rounded-xl px-2 py-5 text-left transition-colors hover:bg-[var(--color-background)] md:grid-cols-[72px_1fr_auto] md:px-3 md:py-6"
+                  >
+                    <span className="font-mono text-sm text-[var(--color-accent-ink)]">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-heading text-2xl font-bold md:text-[30px]">{s.title}</span>
+                    <span
+                      className={`grid size-11 place-items-center rounded-full border transition-colors ${
+                        isOpen ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white' : 'border-[var(--color-line-strong)]'
+                      }`}
+                    >
+                      <Plus size={20} strokeWidth={1.75} className={`transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
+                    </span>
+                  </button>
                 </h3>
-
-                {/* Description */}
-                <p className="text-sm text-[var(--color-text-muted)] leading-relaxed flex-1">
-                  {service.description}
-                </p>
-
-                {/* CTA */}
-                <Link
-                  href="/#contact"
-                  className="text-sm text-[var(--color-primary)] font-medium hover:underline mt-auto"
-                >
-                  Get In Touch →
-                </Link>
+                <div id={id} hidden={!isOpen} className="grid gap-4 px-2 pb-7 md:grid-cols-[72px_1fr] md:px-3">
+                  <span className="hidden md:block" />
+                  <p className="max-w-[60ch] text-[17px] text-[var(--color-text-muted)]">{s.description}</p>
+                </div>
               </div>
             )
           })}
         </div>
-
+        <Link href="/contact?topic=freelance" className="btn btn-navy self-start">Start a project</Link>
       </div>
     </section>
   )

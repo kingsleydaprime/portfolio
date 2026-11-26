@@ -1,9 +1,9 @@
 'use client'
 
-import { useState, useMemo } from 'react'
-import { Search, X, SlidersHorizontal, Briefcase } from 'lucide-react'
+import { useState } from 'react'
+import { formatDuration, formatRange, isCurrent, monthIndex } from '@/lib/format'
 
-type Experience = {
+export type Experience = {
   id: number
   role: string
   company: string
@@ -15,254 +15,106 @@ type Experience = {
   tags: string[]
 }
 
-const types = ['Full-time', 'Contract', 'Freelance', 'Founder', 'Internship']
-const years = ['2024', '2023', '2022']
+const TYPE_COLOR: Record<string, string> = {
+  'Full-time': 'var(--color-accent)',
+  Internship: 'oklch(0.78 0.06 258)',
+  Founder: 'oklch(0.97 0.01 95)',
+}
 
-export default function ExperienceClient({ experiences }: { experiences: Experience[] }) {
-  const [search, setSearch] = useState('')
-  const [selectedTypes, setSelectedTypes] = useState<string[]>([])
-  const [selectedYear, setSelectedYear] = useState('')
-  const [filterOpen, setFilterOpen] = useState(false)
+const sortByStart = (list: Experience[]) => [...list].sort((a, b) => monthIndex(b.startDate) - monthIndex(a.startDate))
 
-  const toggleType = (type: string) => {
-    setSelectedTypes((prev) =>
-      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type]
-    )
-  }
-
-  const clearAll = () => {
-    setSearch('')
-    setSelectedTypes([])
-    setSelectedYear('')
-  }
-
-  const activeFilterCount = selectedTypes.length + (selectedYear ? 1 : 0)
-
-  const filtered = useMemo(() => {
-    return experiences.filter((e) => {
-      const matchesSearch =
-        !search ||
-        e.role.toLowerCase().includes(search.toLowerCase()) ||
-        e.company.toLowerCase().includes(search.toLowerCase()) ||
-        e.description.toLowerCase().includes(search.toLowerCase()) ||
-        e.tags.some((t) => t.toLowerCase().includes(search.toLowerCase()))
-
-      const matchesType =
-        !selectedTypes.length || selectedTypes.includes(e.type)
-
-      const matchesYear =
-        !selectedYear ||
-        e.startDate === selectedYear ||
-        e.endDate === selectedYear ||
-        e.endDate === 'Present'
-
-      return matchesSearch && matchesType && matchesYear
-    })
-  }, [experiences, search, selectedTypes, selectedYear])
+export function ExperienceGantt({ experiences }: { experiences: Experience[] }) {
+  const firstYear = Math.min(...experiences.map((e) => Number(e.startDate.slice(0, 4))))
+  const lastYear = new Date().getFullYear()
+  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
+  const from = firstYear * 12
+  const span = years.length * 12
+  const pct = (n: number) => `${((n / span) * 100).toFixed(2)}%`
+  const rows = sortByStart(experiences).reverse()
 
   return (
-    <div className="flex flex-col gap-8">
-
-      {/* Search + Filter Bar */}
-      <div className="flex items-center gap-3">
-
-        {/* Search */}
-        <div className="relative flex-1">
-          <Search
-            size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]"
-          />
-          <input
-            type="text"
-            placeholder="Search roles, companies, skills..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)] transition-colors text-sm"
-          />
-          {search && (
-            <button
-              onClick={() => setSearch('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-            >
-              <X size={16} />
-            </button>
-          )}
+    <figure className="m-0 overflow-x-auto rounded-3xl border border-[var(--color-line-on-dark)] bg-white/5 p-5 md:p-6">
+      <figcaption className="sr-only">Timeline of roles from {firstYear} to now</figcaption>
+      <div className="min-w-[560px]">
+        <div className="grid grid-cols-[150px_1fr] gap-4 md:grid-cols-[180px_1fr]">
+          <span />
+          <div className="grid font-mono text-[11px] opacity-60" style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))` }}>
+            {years.map((y) => <span key={y}>{y}</span>)}
+          </div>
         </div>
-
-        {/* Filter Button */}
-        <button
-          onClick={() => setFilterOpen(!filterOpen)}
-          className={`relative flex items-center gap-2 px-4 py-3.5 rounded-xl border text-sm font-medium transition-colors shrink-0 ${
-            filterOpen || activeFilterCount > 0
-              ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-              : 'bg-white border-gray-200 text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
-          }`}
-        >
-          <SlidersHorizontal size={16} />
-          <span className="hidden sm:inline">Filters</span>
-          {activeFilterCount > 0 && (
-            <span className={`w-5 h-5 rounded-full text-xs flex items-center justify-center font-semibold ${
-              filterOpen
-                ? 'bg-white text-[var(--color-primary)]'
-                : 'bg-[var(--color-accent)] text-white'
-            }`}>
-              {activeFilterCount}
-            </span>
-          )}
-        </button>
-
-      </div>
-
-      {/* Filter Panel */}
-      {filterOpen && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col gap-6">
-
-          {/* Type Filter */}
-          <div className="flex flex-col gap-3">
-            <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-medium">
-              Type
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {types.map((type) => (
-                <button
-                  key={type}
-                  onClick={() => toggleType(type)}
-                  className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
-                    selectedTypes.includes(type)
-                      ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-                      : 'bg-white border-gray-200 text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
-                  }`}
+        <ul className="mt-2.5 flex flex-col gap-2">
+          {rows.map((e) => {
+            const start = monthIndex(e.startDate) - from
+            const len = monthIndex(isCurrent(e.endDate) ? '' : e.endDate) - monthIndex(e.startDate) + 1
+            return (
+              <li key={e.id} className="grid grid-cols-[150px_1fr] items-center gap-4 md:grid-cols-[180px_1fr]">
+                <span className="truncate text-[13px] opacity-85">{e.company}</span>
+                <span
+                  className="relative h-[22px]"
+                  style={{ backgroundImage: 'linear-gradient(90deg, oklch(1 0 0 / .08) 1px, transparent 1px)', backgroundSize: `${100 / years.length}% 100%` }}
                 >
-                  {type}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Year Filter */}
-          <div className="flex flex-col gap-3">
-            <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-medium">
-              Year
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {years.map((year) => (
-                <button
-                  key={year}
-                  onClick={() => setSelectedYear(selectedYear === year ? '' : year)}
-                  className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
-                    selectedYear === year
-                      ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-                      : 'bg-white border-gray-200 text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
-                  }`}
-                >
-                  {year}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-            <button
-              onClick={clearAll}
-              className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors flex items-center gap-1.5"
-            >
-              <X size={14} /> Clear all
-            </button>
-            <button
-              onClick={() => setFilterOpen(false)}
-              className="px-4 py-2 bg-[var(--color-primary)] text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
-            >
-              Apply
-            </button>
-          </div>
-
-        </div>
-      )}
-
-      {/* Results Count */}
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-[var(--color-text-muted)]">
-          Showing{' '}
-          <span className="font-semibold text-[var(--color-text)]">{filtered.length}</span>{' '}
-          role{filtered.length !== 1 ? 's' : ''}
-        </p>
-        {activeFilterCount > 0 && (
-          <button
-            onClick={clearAll}
-            className="text-sm text-[var(--color-primary)] hover:underline"
-          >
-            Clear filters
-          </button>
-        )}
-      </div>
-
-      {/* Experience List */}
-      {filtered.length > 0 ? (
-        <div className="flex flex-col gap-4">
-          {filtered.map((exp) => (
-            <div
-              key={exp.id}
-              className="bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-start gap-6 border border-gray-100 hover:border-[var(--color-primary)] hover:shadow-sm transition-all group"
-            >
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-[var(--color-surface)] flex items-center justify-center shrink-0 group-hover:bg-[var(--color-primary)] transition-colors">
-                <Briefcase
-                  size={20}
-                  className="text-[var(--color-primary)] group-hover:text-white transition-colors"
-                />
-              </div>
-
-              {/* Info */}
-              <div className="flex flex-col gap-2 flex-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-semibold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors">
-                    {exp.role}
-                  </h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-surface)] text-[var(--color-text-muted)]">
-                    {exp.type}
-                  </span>
-                </div>
-                <p className="text-sm text-[var(--color-primary)] font-medium">
-                  {exp.company} · {exp.location}
-                </p>
-                <p className="text-sm text-[var(--color-text-muted)] leading-relaxed mt-1">
-                  {exp.description}
-                </p>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-3 py-1 rounded-full border border-gray-200 text-[var(--color-text-muted)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Date */}
-              <div className="shrink-0 text-sm text-[var(--color-text-muted)] md:text-right">
-                {exp.startDate} — {exp.endDate}
-              </div>
-
-            </div>
+                  <i
+                    title={`${e.role} · ${formatRange(e.startDate, e.endDate)}`}
+                    className="absolute top-[3px] h-4 rounded-md"
+                    style={{ left: pct(start), width: pct(Math.max(len, 1)), background: TYPE_COLOR[e.type] ?? 'var(--color-accent)' }}
+                  />
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="mt-4 flex flex-wrap gap-4 font-mono text-xs">
+          {Object.entries(TYPE_COLOR).map(([k, c]) => (
+            <span key={k} className="flex items-center gap-1.5 uppercase"><i className="size-3 rounded-[3px]" style={{ background: c }} />{k}</span>
           ))}
         </div>
-      ) : (
-        <div className="flex flex-col items-center justify-center py-24 gap-4">
-          <p className="text-[var(--color-text-muted)] text-lg font-heading">
-            No experience found.
-          </p>
-          <button
-            onClick={clearAll}
-            className="text-sm text-[var(--color-primary)] hover:underline"
-          >
-            Clear filters and try again
-          </button>
-        </div>
-      )}
+      </div>
+    </figure>
+  )
+}
 
+export default function ExperienceClient({ experiences }: { experiences: Experience[] }) {
+  const [filter, setFilter] = useState('All')
+  const types = ['All', ...Array.from(new Set(experiences.map((e) => e.type)))]
+  const list = sortByStart(experiences).filter((e) => filter === 'All' || e.type === filter)
+
+  return (
+    <div className="flex flex-col gap-7">
+      <div role="group" aria-label="Filter roles" className="flex flex-wrap gap-2">
+        {types.map((t) => (
+          <button key={t} type="button" aria-pressed={filter === t} onClick={() => setFilter(t)} className="chip">
+            {t} <span className="n">{t === 'All' ? experiences.length : experiences.filter((e) => e.type === t).length}</span>
+          </button>
+        ))}
+      </div>
+      <ol className="relative flex flex-col gap-3.5">
+        <i aria-hidden="true" className="trace-line absolute bottom-2.5 left-[7px] top-2.5 w-0.5 md:left-[239px]" />
+        {list.map((e) => (
+          <li key={e.id} className="grid grid-cols-[16px_1fr] gap-x-4 md:grid-cols-[200px_80px_1fr] md:gap-x-0">
+            <div className="col-start-2 pb-2 md:col-start-1 md:pb-0 md:pr-0 md:pt-6 md:text-right">
+              <p className="font-mono text-[13px] font-semibold">{formatRange(e.startDate, e.endDate)}</p>
+              <p className="font-mono text-xs text-[var(--color-text-muted)]">{formatDuration(e.startDate, e.endDate)}</p>
+            </div>
+            <span className="row-start-1 grid place-items-start pt-1 md:row-auto md:place-items-center md:pt-[26px]">
+              <i
+                className="block size-4 rounded-full"
+                style={{ background: isCurrent(e.endDate) ? 'var(--color-accent)' : 'var(--color-primary)', boxShadow: '0 0 0 5px var(--color-background)' }}
+              />
+            </span>
+            <article className="card col-start-2 grid gap-x-6 gap-y-3.5 md:col-start-auto md:grid-cols-[1fr_auto]">
+              <div>
+                <h2 className="font-heading text-2xl font-bold leading-tight">{e.role}</h2>
+                <p className="mt-0.5 text-[15px] font-semibold text-[var(--color-primary)]">
+                  {e.company} <span className="font-normal text-[var(--color-text-muted)]">· {e.location}</span>
+                </p>
+              </div>
+              <span className="tag self-start justify-self-start">{e.type}</span>
+              <p className="text-[15.5px] text-[var(--color-text-muted)] md:col-span-2">{e.description}</p>
+              <ul className="flex flex-wrap gap-1.5 md:col-span-2">{e.tags.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
+            </article>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
