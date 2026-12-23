@@ -112,13 +112,13 @@
   },
   {
     "id": 1,
-    "title": "UNILAG Map",
-    "description": "An interactive University of Lagos map built with React and SVG. It uses Dijkstra's algorithm to find the shortest route between campus locations and animates the walk along it.",
+    "title": "UNILAG Pathfinder",
+    "description": "Dijkstra's algorithm, written from scratch and running on a custom SVG map of the UNILAG campus. Pick two points and watch it spread along real roads until it finds the shortest path, with the distance, walking time and directions.",
     "type": ["Frontend", "Academic"],
     "language": ["TypeScript"],
-    "tools": ["Next.js", "React", "SVG", "Algorithms"],
-    "date": "2024",
-    "image": "/images/projects/unilag-map.png",
+    "tools": ["Next.js", "React", "SVG", "Tailwind CSS", "Vitest"],
+    "date": "2024 – 2026",
+    "image": "/images/projects/unilag-pathfinder.png",
     "liveUrl": "https://unilag-pathfinder.vercel.app",
     "githubUrl": "https://github.com/kingsleydaprime/unilag-pathfinder",
     "featured": true
