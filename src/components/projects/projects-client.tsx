@@ -29,7 +29,7 @@ const POSTERS: Record<string, string> = {
   'HTTP Server from Scratch': '$ curl -i localhost:8080/\nHTTP/1.1 200 OK\nContent-Type: text/plain\n\nhello, prime.',
   'ROS Navigation & Sensor Integration': '/cmd_vel\n  linear.x:  0.20\n  angular.z: -0.35\n/scan  → obstacle ahead',
   'Project Management System': 'TODO      DOING     DONE\n▭ api     ▭ cache   ▭ auth\n▭ docs              ▭ dnd',
-  'NodeJS Database Backup Utility': '$ dbbackup --pg prod\n✓ dumped all tables\n✓ gzip → backups/prod.sql.gz',
+  'NodeJS Database Backup Utility': '$ db-backup restore --db postgres\n    --name shop --from shop.dump\nRestoring into postgres database \"shop\"...\nRestore complete',
 }
 
 const partNo = (i: number) => `P-${String(i + 1).padStart(2, '0')}`
