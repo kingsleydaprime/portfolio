@@ -7,11 +7,11 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Education',
   description:
-    'Academic background of Kingsley Ihemelandu — B.Eng Systems Engineering, University of Lagos.',
+    'Academic background of Kingsley Ihemelandu — BSc Systems Engineering, University of Lagos.',
   openGraph: {
     title: 'Education | kingsleydaprime',
     description:
-      'Academic background of Kingsley Ihemelandu — B.Eng Systems Engineering, University of Lagos.',
+      'Academic background of Kingsley Ihemelandu — BSc Systems Engineering, University of Lagos.',
     url: `${SITE_URL}/education`,
     // TODO: Implement OG Image
     images: [{ url: '/og-image.webp', width: 1200, height: 630 }],
@@ -49,7 +49,7 @@ export default function EducationPage() {
         eyebrow="Education · the foundation"
         title={degree.degree.replace('Engineering', '')}
         accent="Engineering."
-        lede={`${degree.institution}, ${degree.location}. ${degree.description.replace(/^Pursuing Systems Engineering with a [^.]+\.\s*/, '')}`}
+        lede={`${degree.institution}, ${degree.location}. ${degree.description.replace(/^Pursuing .*?CGPA\.\s*/, '')}`}
         aside={
           score ? (
             <div className="flex flex-col items-center gap-3">
