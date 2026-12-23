@@ -19,7 +19,7 @@
     "startDate": "2025-01",
     "endDate": "Present",
     "description": "Lead engineer on Nextvibe, an event discovery platform based on user interests and location. Co-built its production NestJS backend, with 25 API modules on PostgreSQL, Redis caching, Swagger docs, and CI/CD through GitHub Actions and Docker. Built its money ledger, organizer payouts and AI game generation, plus the payouts, wishlist and many of the game features in the Next.js client. Secured the VPS with firewall and SSH hardening.",
-    "tags": ["NestJS", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "AI"]
+    "tags": ["NestJS", "Next.js", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "AI"]
   },
   {
     "id": 3,
