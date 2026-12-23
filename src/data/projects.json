@@ -39,16 +39,16 @@
     "featured": true
   },
   {
-    "id": 14,
-    "title": "json-healer",
-    "description": "Zero-dependency TypeScript utility that repairs malformed JSON from LLM output — markdown fences, chatter, trailing commas, truncated structures, smart quotes — and returns valid, typed parsed JSON.",
-    "type": ["Library", "Open Source"],
+    "id": 21,
+    "title": "my-applicant",
+    "description": "An open source app that finds jobs, hackathons, scholarships and research posts, scores each one against your real profile, and writes a CV for it. It runs on your own computer with the AI model you choose. Code checks every CV line against your profile, and what is not there is removed or flagged.",
+    "type": ["Full Stack", "Open Source"],
     "language": ["TypeScript"],
-    "tools": ["Vitest", "tsup"],
+    "tools": ["Node.js", "SQLite", "Vercel AI SDK", "Zod", "Playwright"],
     "date": "2026",
-    "image": "/images/projects/json-healer.png",
-    "liveUrl": "https://www.npmjs.com/package/@spectroniqltd/json-healer",
-    "githubUrl": "https://github.com/spectroniqltd/json-healer",
+    "image": "/images/projects/my-applicant.png",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/kingsleydaprime/my-applicant",
     "featured": true
   },
   {
@@ -65,16 +65,16 @@
     "featured": false
   },
   {
-    "id": 21,
-    "title": "my-applicant",
-    "description": "An open source app that finds jobs, hackathons, scholarships and research posts, scores each one against your real profile, and writes a CV for it. It runs on your own computer with the AI model you choose. Code checks every CV line against your profile, and what is not there is removed or flagged.",
-    "type": ["Full Stack", "Open Source"],
+    "id": 14,
+    "title": "json-healer",
+    "description": "Zero-dependency TypeScript utility that repairs malformed JSON from LLM output — markdown fences, chatter, trailing commas, truncated structures, smart quotes — and returns valid, typed parsed JSON.",
+    "type": ["Library", "Open Source"],
     "language": ["TypeScript"],
-    "tools": ["Node.js", "SQLite", "Vercel AI SDK", "Zod", "Playwright"],
+    "tools": ["Vitest", "tsup"],
     "date": "2026",
-    "image": "/images/projects/my-applicant.png",
-    "liveUrl": "",
-    "githubUrl": "https://github.com/kingsleydaprime/my-applicant",
+    "image": "/images/projects/json-healer.png",
+    "liveUrl": "https://www.npmjs.com/package/@spectroniqltd/json-healer",
+    "githubUrl": "https://github.com/spectroniqltd/json-healer",
     "featured": true
   },
   {

@@ -9,7 +9,7 @@ export default function ProjectsPreview() {
   const erudite = find('EruditeMe')
   const paddie = find('MyPaddie')
   const arete = find('Arete')
-  const healer = find('json-healer')
+  const applicant = find('my-applicant')
   const pipeline = find('High-Volume')
 
   return (
@@ -74,16 +74,19 @@ export default function ProjectsPreview() {
             </div>
           </a>
 
-          {/* json-healer */}
-          <a href={healer.githubUrl} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-4 rounded-3xl border border-[var(--color-line)] bg-[var(--color-card)] p-7 lg:col-span-2">
-            <p className="anno">P-04 · Library · {healer.date}</p>
+          {/* my-applicant */}
+          <a href={applicant.githubUrl} target="_blank" rel="noopener noreferrer" className="flex flex-col justify-between gap-4 rounded-3xl border border-[var(--color-line)] bg-[var(--color-card)] p-7 lg:col-span-2">
+            <p className="anno">P-04 · AI app · {applicant.date}</p>
             <div className="font-mono text-[13px] leading-relaxed">
-              <p className="text-[oklch(0.5_0.15_30)] line-through">```json {'{"a": 1,}'}</p>
-              <p className="font-semibold text-[var(--color-primary)]">{'{ "a": 1 }'}</p>
+              <p className="flex items-center justify-between gap-3 font-semibold text-[var(--color-primary)]">
+                Backend Engineer <span className="rounded-md bg-[var(--color-accent)] px-2 py-0.5 text-[oklch(0.2_0.03_70)]">91</span>
+              </p>
+              <p className="mt-2 text-[oklch(0.5_0.15_30)] line-through">10 years of Rust</p>
+              <p className="text-[var(--color-text-muted)]">removed: not in your profile</p>
             </div>
             <div>
-              <h3 className="h-md">{healer.title}</h3>
-              <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">Repairs malformed LLM JSON. Zero dependencies.</p>
+              <h3 className="h-md">{applicant.title}</h3>
+              <p className="mt-1.5 text-sm text-[var(--color-text-muted)]">Finds jobs and scholarships, scores them, and writes a CV that can&apos;t invent a skill.</p>
             </div>
           </a>
 
