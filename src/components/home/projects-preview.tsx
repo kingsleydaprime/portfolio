@@ -7,7 +7,7 @@ const find = (title: string) => projects.find((p) => p.title.startsWith(title))!
 
 export default function ProjectsPreview() {
   const socio = find('SocioBoom')
-  const arete = find('Arete')
+  const paddie = find('MyPaddie')
   const btp = find('BTP')
   const healer = find('json-healer')
   const pipeline = find('High-Volume')
@@ -41,23 +41,22 @@ export default function ProjectsPreview() {
             </div>
           </a>
 
-          {/* Arete */}
-          <Link href="/projects" className="on-dark blueprint flex flex-col justify-between gap-5 rounded-3xl p-7 lg:col-span-2">
-            <p className="anno">P-02 · Mobile · {arete.date}</p>
-            <div className="flex items-end gap-1.5 font-mono" aria-label="Ranks F to SSS">
-              {['F', 'C', 'A', 'S'].map((r, i) => (
-                <span key={r} className="rounded-md border border-[var(--color-line-on-dark)]" style={{ fontSize: 12 + i * 2, padding: `${6 + i}px ${8 + i}px` }}>{r}</span>
+          {/* MyPaddie */}
+          <a href={paddie.liveUrl} target="_blank" rel="noopener noreferrer" className="on-dark blueprint flex flex-col justify-between gap-5 rounded-3xl p-7 lg:col-span-2">
+            <p className="anno">P-02 · Full stack · {paddie.date}</p>
+            <ol className="flex flex-col gap-2 font-mono text-[13px]" aria-label="Example of today's three tasks">
+              {['Finish the assignment', 'Call Mum', 'Gym, 6pm'].map((task, i) => (
+                <li key={task} className={`flex items-center gap-3 rounded-lg px-3.5 py-2.5 ${i === 0 ? 'bg-[var(--color-accent)] font-semibold text-[oklch(0.2_0.03_70)]' : 'border border-[var(--color-line-on-dark)]'}`}>
+                  <span className="opacity-60">{i + 1}</span>{task}
+                </li>
               ))}
-              <span className="rounded-md bg-[var(--color-accent)] px-3 py-2.5 text-[22px] font-semibold text-[oklch(0.2_0.03_70)]">SSS</span>
-            </div>
+            </ol>
             <div>
-              <h3 className="h-md">{arete.title}</h3>
-              <p className="mt-1.5 text-sm opacity-80">Daily quests across Spiritual, Physical and Mental pillars. XP, streaks, ranks F to SSS.</p>
-              <div className="mt-3.5 h-2 overflow-hidden rounded-full bg-white/[.12]">
-                <div className="h-full w-[68%] bg-[linear-gradient(90deg_in_oklch,var(--color-accent),oklch(0.8_0.12_95))]" />
-              </div>
+              <h3 className="h-md">{paddie.title}</h3>
+              <p className="mt-1.5 text-sm opacity-80">The 3 things that matter right now, through Claude, ChatGPT or your phone.</p>
+              <span className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent)]">Live demo <ArrowUpRight size={16} strokeWidth={2} /></span>
             </div>
-          </Link>
+          </a>
 
           {/* BTP */}
           <a href={btp.githubUrl} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-4 rounded-3xl bg-[var(--color-text)] p-7 text-[oklch(0.95_0.01_95)] lg:col-span-2">

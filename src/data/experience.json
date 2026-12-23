@@ -5,10 +5,10 @@
     "company": "IT Consortium",
     "type": "Internship",
     "location": "Ghana",
-    "startDate": "2025-05",
-    "endDate": "Present",
-    "description": "Built a Direct Debit API sandbox with end-to-end testing using Java, HTML, CSS, and JavaScript. Developed a TransFlow downtime monitoring and escalation bot using n8n and Telegram. Optimized MySQL queries for ongoing database work and implemented a CI/CD pipeline deploying the sandbox environment to AWS EC2.",
-    "tags": ["Java", "MySQL", "n8n", "AWS", "CI/CD"]
+    "startDate": "2026-05",
+    "endDate": "2026-06",
+    "description": "Built a Direct Debit API sandbox with end-to-end testing using Java, HTML, CSS, and JavaScript. Built a Spring Boot REST API for a bank's mobile banking admin portal, covering onboarding, transaction monitoring and reports. Developed a TransFlow downtime monitoring and escalation bot using n8n and Telegram. Optimized MySQL queries for ongoing database work and implemented a CI/CD pipeline deploying the sandbox environment to AWS EC2.",
+    "tags": ["Java", "Spring Boot", "MySQL", "n8n", "AWS", "CI/CD"]
   },
   {
     "id": 2,

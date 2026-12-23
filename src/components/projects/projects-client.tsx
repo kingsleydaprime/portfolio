@@ -24,6 +24,7 @@ const FILTERS = ['All', 'Full Stack', 'Backend', 'Frontend', 'Mobile', 'Library'
 const POSTERS: Record<string, string> = {
   Arete: 'RANK  F  E  D  C  B  A  S\n      ▮▮▮▮▮▮▮▮▮▮▮▯▯▯  SSS\nquest.spiritual  ✓\nquest.physical   ✓\nquest.mental     …',
   'BTP (Big Tech Prep)': 'coach> what does the loop\n       visit on pass two?\nyou>   every node left of mid\ncoach> good. and the cost?',
+  'Skeleton-Based Fall Detection': 'video → 13 joints → 1 s window\n\nt=2.0s  standing\nt=2.5s  falling   ▮▮▮▮▮▮▯\nt=3.0s  fall detected',
   'HTTP Server from Scratch': '$ curl -i localhost:8080/\nHTTP/1.1 200 OK\nContent-Type: text/plain\n\nhello, prime.',
   'ROS Navigation & Sensor Integration': '/cmd_vel\n  linear.x:  0.20\n  angular.z: -0.35\n/scan  → obstacle ahead',
   'Project Management System': 'TODO      DOING     DONE\n▭ api     ▭ cache   ▭ auth\n▭ docs              ▭ dnd',

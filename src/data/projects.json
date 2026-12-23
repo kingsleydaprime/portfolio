@@ -13,16 +13,16 @@
     "featured": true
   },
   {
-    "id": 7,
-    "title": "Arete",
-    "description": "A gamified self-development Android app inspired by Solo Leveling — daily quests across Spiritual, Physical, and Mental pillars, XP, streaks, and ranks from F to SSS.",
-    "type": ["Mobile", "Full Stack"],
-    "language": ["TypeScript"],
-    "tools": ["React Native", "Expo", "NestJS"],
+    "id": 18,
+    "title": "MyPaddie",
+    "description": "A personal planning and coaching app you use through Claude, ChatGPT or an installable web app. An MCP server and a Next.js app share one TypeScript rules engine, with OAuth 2.1 sign-in, per-user data isolation through row-level security, and around 570 unit tests.",
+    "type": ["Full Stack", "Backend"],
+    "language": ["TypeScript", "SQL"],
+    "tools": ["Next.js", "Supabase", "PostgreSQL", "MCP", "Tailwind CSS"],
     "date": "2026",
-    "image": "",
-    "liveUrl": "",
-    "githubUrl": "",
+    "image": "/images/projects/mypaddie.png",
+    "liveUrl": "https://mypaddie.spectroniqlimited.com",
+    "githubUrl": "https://github.com/kingsleydaprime/mypaddie",
     "featured": true
   },
   {
@@ -44,6 +44,45 @@
     "liveUrl": "",
     "githubUrl": "https://github.com/spectroniqltd/btp",
     "featured": true
+  },
+  {
+    "id": 7,
+    "title": "Arete",
+    "description": "A gamified self-development Android app inspired by Solo Leveling — daily quests across Spiritual, Physical, and Mental pillars, XP, streaks, and ranks from F to SSS.",
+    "type": ["Mobile", "Full Stack"],
+    "language": ["TypeScript"],
+    "tools": ["React Native", "Expo", "NestJS"],
+    "date": "2026",
+    "image": "",
+    "liveUrl": "",
+    "githubUrl": "",
+    "featured": false
+  },
+  {
+    "id": 19,
+    "title": "EruditeMe",
+    "description": "A phone-first learning app that cuts technical lessons into 3 to 4 minute bites with quizzes, streaks and points. JavaScript, TypeScript and Python exercises run in the browser, and lessons you have already opened work offline.",
+    "type": ["Full Stack"],
+    "language": ["TypeScript"],
+    "tools": ["Next.js", "Supabase", "Pyodide", "Tailwind CSS", "PWA"],
+    "date": "2026",
+    "image": "/images/projects/eruditeme.png",
+    "liveUrl": "https://eruditeme.vercel.app",
+    "githubUrl": "",
+    "featured": true
+  },
+  {
+    "id": 20,
+    "title": "Skeleton-Based Fall Detection",
+    "description": "Final year project, in progress. A computer vision pipeline that turns video into body-joint movement and classifies short windows as a fall or normal activity. A pilot random forest is working; next come tests on people the model has never seen and speed benchmarks on edge devices.",
+    "type": ["Robotics", "Machine Learning"],
+    "language": ["Python"],
+    "tools": ["MediaPipe", "Random Forest", "Computer Vision", "Edge AI"],
+    "date": "2026",
+    "image": "",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/kingsleydaprime/sbfd",
+    "featured": false
   },
   {
     "id": 1,

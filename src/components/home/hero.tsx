@@ -8,7 +8,7 @@ const ledger = [
   { value: String(experience.length), label: 'Roles shipped in' },
   { value: String(projects.length), label: 'Projects built' },
   { value: '5.8M', label: 'Rows per pipeline run' },
-  { value: '3.72', suffix: '/5', label: 'CGPA · UNILAG' },
+  { value: '3.81', suffix: '/5', label: 'CGPA · UNILAG' },
 ]
 
 const stack = ['Go', 'TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'Docker', 'ROS', 'ESP32', 'Next.js', 'React Native', 'AWS', 'RabbitMQ']
