@@ -2,20 +2,22 @@
 
 import { useState } from 'react'
 import { ArrowUpRight, Play } from 'lucide-react'
+import { formatMonth } from '@/lib/format'
 
-export type Episode = { id: number; title: string; description: string; duration: string; date: string }
+/** Newest first. `date` is "YYYY-MM". */
+export type Episode = { id: number; title: string; description: string; minutes: number; date: string; url: string }
 
 const bars = [40, 80, 100, 60, 90, 45, 70]
 
-export function NowPlaying({ episode, href }: { episode: Episode; href: string }) {
+export function NowPlaying({ episode }: { episode: Episode }) {
   return (
     <div className="rounded-3xl border border-[var(--color-line-on-dark)] bg-[var(--color-primary-deep)] p-2.5">
       <div className="flex items-center gap-4 rounded-[14px] bg-[var(--color-primary-lift)] p-4 md:p-[18px]">
         <a
-          href={href}
+          href={episode.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Play ${episode.title} on Spotify`}
+          aria-label={`Play ${episode.title}`}
           className="grid size-14 flex-none place-items-center rounded-full bg-[var(--color-accent)] text-[oklch(0.2_0.03_70)]"
         >
           <span className="swap">
@@ -24,7 +26,7 @@ export function NowPlaying({ episode, href }: { episode: Episode; href: string }
           </span>
         </a>
         <div className="min-w-0 flex-1">
-          <p className="anno">Latest · {episode.duration}</p>
+          <p className="anno">Latest · {episode.minutes} min</p>
           <p className="truncate font-semibold">{episode.title}</p>
         </div>
         <span className="wave hidden text-[var(--color-accent)] sm:flex" aria-hidden="true">
@@ -35,9 +37,9 @@ export function NowPlaying({ episode, href }: { episode: Episode; href: string }
   )
 }
 
-export default function EpisodePicker({ episodes, href }: { episodes: Episode[]; href: string }) {
-  const [active, setActive] = useState(episodes.length - 1)
-  const total = episodes.reduce((n, e) => n + (parseInt(e.duration) || 0), 0)
+export default function EpisodePicker({ episodes }: { episodes: Episode[] }) {
+  const [active, setActive] = useState(0)
+  const total = episodes.reduce((n, e) => n + e.minutes, 0)
 
   return (
     <div>
@@ -57,18 +59,18 @@ export default function EpisodePicker({ episodes, href }: { episodes: Episode[];
                 className={`grid w-full grid-cols-[44px_1fr_auto] items-start gap-4 rounded-xl px-2 py-5 text-left transition-colors md:grid-cols-[56px_1fr_auto] md:px-3 ${on ? 'bg-[var(--color-accent-soft)]' : 'hover:bg-[var(--color-surface)]'}`}
               >
                 <span className={`font-heading text-[32px] font-extrabold leading-none ${on ? 'text-[var(--color-accent-ink)]' : 'text-[var(--color-text-muted)]/40'}`}>
-                  {String(i + 1).padStart(2, '0')}
+                  {String(e.id).padStart(2, '0')}
                 </span>
                 <span>
                   <span className="block font-heading text-[22px] font-bold leading-tight">{e.title}</span>
                   <span className="mt-1 block text-[15px] text-[var(--color-text-muted)]">{e.description}</span>
                   {on && (
-                    <a href={href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-primary)] hover:underline">
-                      Listen on Spotify <ArrowUpRight size={16} strokeWidth={2} />
+                    <a href={e.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-primary)] hover:underline">
+                      Listen to this episode <ArrowUpRight size={16} strokeWidth={2} />
                     </a>
                   )}
                 </span>
-                <span className="text-right font-mono text-[13px] text-[var(--color-text-muted)]">{e.duration}<br />{e.date}</span>
+                <span className="text-right font-mono text-[13px] text-[var(--color-text-muted)]">{e.minutes} min<br />{formatMonth(e.date)}</span>
               </button>
             </li>
           )

@@ -1,6 +1,8 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Metadata } from 'next'
 import EpisodePicker, { NowPlaying } from '@/components/podcast/episode-picker'
+import episodes from '@/data/episodes.json'
 import { KEYWORDS, SITE_URL } from '@/constants'
 
 export const metadata: Metadata = {
@@ -54,54 +56,30 @@ const topics = [
   'Learning & Growth',
 ]
 
-const episodes = [
-  {
-    id: 1,
-    title: 'Starting Before You Are Ready',
-    description: 'The conversation about why waiting until you feel ready is the surest way to never begin — and what to do instead.',
-    duration: '42 min',
-    date: '2024',
-  },
-  {
-    id: 2,
-    title: 'Building With Intention',
-    description: 'What does it mean to build a career, a product, or a life with real intention? This episode unpacks the difference between drifting and deciding.',
-    duration: '38 min',
-    date: '2024',
-  },
-  {
-    id: 3,
-    title: 'Faith and the Grind',
-    description: 'An honest conversation about how faith intersects with ambition, hard work, and the moments when things do not go according to plan.',
-    duration: '51 min',
-    date: '2024',
-  },
-]
-
 export default function PodcastPage() {
-  const spotify = platforms[0].href
-  const latest = episodes[episodes.length - 1]
+  const latest = episodes[0]
   const half = Math.ceil(topics.length / 2)
   return (
     <main>
       <header className="on-dark blueprint">
         <div className="wrap grid items-center gap-14 pb-16 pt-14 md:pb-20 md:pt-16 lg:grid-cols-[1fr_1.15fr]">
           <div className="w-full max-w-[460px] justify-self-center rounded-[32px] border border-[var(--color-line-on-dark)] bg-white/[.07] p-3 lg:justify-self-start">
-            <div className="relative flex aspect-square flex-col justify-between overflow-hidden rounded-[20px] bg-[var(--color-accent)] p-7 text-[var(--color-primary-deep)] md:p-8">
-              <svg viewBox="0 0 200 200" aria-hidden="true" className="absolute -bottom-16 -right-16 size-80 opacity-25">
-                {[30, 55, 80].map((r) => <circle key={r} cx="100" cy="100" r={r} fill="none" stroke="currentColor" strokeWidth="3" />)}
-              </svg>
-              <span className="font-mono text-[13px] font-semibold tracking-[.1em]">EP. 01—{String(episodes.length).padStart(2, '0')}</span>
-              <p className="font-heading text-5xl font-extrabold leading-[.92] md:text-[64px]">The<br />Growth<br /><span className="italic">Podcast.</span></p>
-              <span className="font-mono text-[13px]">with Kingsley Ihemelandu</span>
-            </div>
+            <Image
+              src="/images/growth-podcast-cover.webp"
+              alt="The Growth Podcast with Kingsley Ihemelandu: a vintage microphone in front of a vinyl record"
+              width={1000}
+              height={1000}
+              priority
+              sizes="(max-width: 1024px) 90vw, 436px"
+              className="w-full rounded-[20px]"
+            />
           </div>
           <div className="flex flex-col gap-6">
             <p className="eyebrow">Podcast · learning out loud</p>
             <h1 className="h-xl" style={{ fontSize: 'clamp(2.75rem, 5.6vw, 5rem)' }}>
               Real talk about tech, faith and <span className="italic text-[var(--color-accent)]">becoming.</span>
             </h1>
-            <NowPlaying episode={latest} href={spotify} />
+            <NowPlaying episode={latest} />
             <div className="flex flex-wrap gap-2.5">
               {platforms.map((p, i) => (
                 <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" className={i === 0 ? 'btn btn-gold' : 'btn btn-ghost'}>
@@ -134,7 +112,7 @@ export default function PodcastPage() {
             </p>
             <p className="font-heading text-[22px] font-semibold">If you are building something, a career, a product, a life, this show is for you.</p>
           </div>
-          <EpisodePicker episodes={episodes} href={spotify} />
+          <EpisodePicker episodes={episodes} />
         </div>
       </section>
 

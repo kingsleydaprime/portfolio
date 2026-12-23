@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { Play } from 'lucide-react'
 import { SOCIAL_LINKS } from '@/constants'
 import volunteering from '@/data/volunteering.json'
+import episodes from '@/data/episodes.json'
 
 const bars = [30, 70, 100, 55, 85, 40, 75, 50, 90, 35]
 
@@ -36,7 +37,7 @@ export default function Others() {
             </div>
             <div>
               <h3 className="h-md">The Growth Podcast</h3>
-              <p className="mt-1.5 text-[15px] text-[var(--color-text-muted)]">Faith and the Grind · 51 min</p>
+              <p className="mt-1.5 text-[15px] text-[var(--color-text-muted)]">{episodes[0].title} · {episodes[0].minutes} min</p>
             </div>
           </Link>
           <a href={SOCIAL_LINKS.medium} target="_blank" rel="noopener noreferrer" className="flex flex-col justify-between gap-4 rounded-3xl border border-[var(--color-line)] bg-[var(--color-card)] p-7">
