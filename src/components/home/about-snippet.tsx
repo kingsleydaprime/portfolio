@@ -18,9 +18,9 @@ export default function AboutSnippet() {
             </div>
           </div>
           <div className="card absolute -right-2 bottom-0 w-[min(300px,85%)] shadow-[0_20px_40px_-24px_oklch(0.26_0.07_258/.45)] md:-right-16">
-            <p className="font-mono text-xs text-[var(--color-text-muted)]">prime · /praɪm/ · adj.</p>
-            <p className="mt-1.5 font-heading text-[22px] font-bold leading-tight">Accountable only to God and self.</p>
-            <p className="mt-2 text-[13px] text-[var(--color-text-muted)]">Why the handle is kingsleydaprime.</p>
+            <p className="font-mono text-xs text-[var(--color-text-muted)]">prime · /praɪm/ · noun</p>
+            <p className="mt-1.5 font-heading text-[22px] font-bold leading-tight">Divisible only by 1 and itself.</p>
+            <p className="mt-2 text-[13px] text-[var(--color-text-muted)]">For me, the 1 is God. That is where kingsleydaprime comes from.</p>
           </div>
         </div>
         <div className="flex flex-col gap-6">

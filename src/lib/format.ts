@@ -40,3 +40,9 @@ export const isCurrent = (end: string) => !end || end.toLowerCase() === 'present
 
 /** Android builds are hosted on Google Drive, so they download rather than open a demo. */
 export const isDownload = (url: string) => url.includes('drive.google.com')
+
+/** Current roles first, then the most recently ended; ties go to the later start. */
+export const byMostRecent = (a: { startDate: string; endDate: string }, b: { startDate: string; endDate: string }) =>
+  Number(isCurrent(b.endDate)) - Number(isCurrent(a.endDate)) ||
+  monthIndex(b.endDate) - monthIndex(a.endDate) ||
+  monthIndex(b.startDate) - monthIndex(a.startDate)

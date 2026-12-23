@@ -39,7 +39,7 @@ export default function VolunteeringPage() {
         eyebrow="Volunteering · communities, not just products"
         title="Beyond"
         accent="the code."
-        lede={`Giving back, showing up, building communities. ${volunteering.length} places I show up, each with a pass.`}
+        lede="Giving back, showing up, building communities."
       />
       <section className="graph py-16 md:py-24">
         <ul className="wrap grid gap-x-5 gap-y-10 md:grid-cols-2 lg:grid-cols-3">

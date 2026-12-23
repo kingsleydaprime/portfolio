@@ -7,7 +7,7 @@ import episodes from '@/data/episodes.json'
 const bars = [30, 70, 100, 55, 85, 40, 75, 50, 90, 35]
 
 export default function Others() {
-  const roles = volunteering.filter((v) => v.organization !== 'The Kaizen Project')
+  const roles = volunteering.filter((v) => v.organization !== 'The Kaizen Project' && v.period.endsWith('Present'))
 
   return (
     <section id="others" className="py-20 md:py-28">

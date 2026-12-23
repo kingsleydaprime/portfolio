@@ -1,5 +1,13 @@
 [
   {
+    "id": 6,
+    "role": "Academic Arm Lead, ARI",
+    "organization": "ASES — UNILAG",
+    "period": "September 2026 — Present",
+    "description": "Lead the academic arm of ARI (Academics, Research and Industry) in the Association of Systems Engineering Students. So far I have planned tutorials, tailored EruditeMe for students in my department and updated our shared drive of course materials.",
+    "tags": ["Leadership", "Academics", "Systems Engineering"]
+  },
+  {
     "id": 1,
     "role": "Student Ambassador",
     "organization": "Cowrywise",
@@ -19,8 +27,8 @@
     "id": 4,
     "role": "Public Relations Officer",
     "organization": "Igbo Students Union — UNILAG",
-    "period": "2024 — Present",
-    "description": "Manage communications and public relations for the Igbo Students Union at UNILAG and produce the union's monthly podcast.",
+    "period": "2025 — June 2026",
+    "description": "Managed communications and public relations for the Igbo Students Union at UNILAG and produced the union's monthly podcast.",
     "tags": ["Leadership", "Communications", "Podcast"]
   },
   {

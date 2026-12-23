@@ -15,7 +15,7 @@
     "role": "Lead Engineer",
     "company": "NextvibeCo.",
     "type": "Full-time",
-    "location": "Remote",
+    "location": "Lagos, Nigeria (Hybrid)",
     "startDate": "2025-01",
     "endDate": "Present",
     "description": "Spearheaded Nextvibe, an event discovery platform based on user interests and location. Built and deployed a production NestJS backend covering 11 API modules with PostgreSQL, Redis caching, Swagger docs, and CI/CD through GitHub Actions and Docker. Integrated AI for gamification and recommendation systems and secured VPS access with firewall and SSH hardening.",

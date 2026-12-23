@@ -86,7 +86,7 @@ export default function Hero() {
                 <path id="prime-circle" d="M64,64 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" />
               </defs>
               <text fontFamily="var(--font-mono)" fontSize="10.5" letterSpacing="2.4" fill="currentColor">
-                <textPath href="#prime-circle">PRIME · ACCOUNTABLE TO GOD &amp; SELF · </textPath>
+                <textPath href="#prime-circle">PRIME · DIVISIBLE BY 1 AND ITSELF · </textPath>
               </text>
             </svg>
             <span className="font-heading text-[26px] font-extrabold md:text-[34px]" aria-hidden="true">P</span>

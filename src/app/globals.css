@@ -31,6 +31,10 @@ body {
 }
 ::selection { background: var(--color-accent); color: var(--color-primary-deep); }
 
+@layer base {
+  button:not(:disabled) { cursor: pointer; }
+}
+
 @layer components {
   .wrap { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }

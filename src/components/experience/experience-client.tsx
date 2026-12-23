@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { formatDuration, formatRange, isCurrent, monthIndex } from '@/lib/format'
+import { byMostRecent, formatDuration, formatRange, isCurrent, monthIndex } from '@/lib/format'
 
 export type Experience = {
   id: number
@@ -21,8 +21,6 @@ const TYPE_COLOR: Record<string, string> = {
   Founder: 'oklch(0.97 0.01 95)',
 }
 
-const sortByStart = (list: Experience[]) => [...list].sort((a, b) => monthIndex(b.startDate) - monthIndex(a.startDate))
-
 export function ExperienceGantt({ experiences }: { experiences: Experience[] }) {
   const firstYear = Math.min(...experiences.map((e) => Number(e.startDate.slice(0, 4))))
   const lastYear = new Date().getFullYear()
@@ -30,7 +28,7 @@ export function ExperienceGantt({ experiences }: { experiences: Experience[] }) 
   const from = firstYear * 12
   const span = years.length * 12
   const pct = (n: number) => `${((n / span) * 100).toFixed(2)}%`
-  const rows = sortByStart(experiences).reverse()
+  const rows = [...experiences].sort((a, b) => monthIndex(a.startDate) - monthIndex(b.startDate))
 
   return (
     <figure className="m-0 overflow-x-auto rounded-3xl border border-[var(--color-line-on-dark)] bg-white/5 p-5 md:p-6">
@@ -76,7 +74,7 @@ export function ExperienceGantt({ experiences }: { experiences: Experience[] }) 
 export default function ExperienceClient({ experiences }: { experiences: Experience[] }) {
   const [filter, setFilter] = useState('All')
   const types = ['All', ...Array.from(new Set(experiences.map((e) => e.type)))]
-  const list = sortByStart(experiences).filter((e) => filter === 'All' || e.type === filter)
+  const list = [...experiences].sort(byMostRecent).filter((e) => filter === 'All' || e.type === filter)
 
   return (
     <div className="flex flex-col gap-7">

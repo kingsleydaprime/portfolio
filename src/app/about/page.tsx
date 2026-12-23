@@ -24,6 +24,13 @@ export const metadata: Metadata = {
   },
 }
 
+/** Where the handle comes from. */
+const nameMeanings = [
+  'A prime number is divisible only by 1 and itself. For me, the 1 is God, and the itself is me.',
+  'There are many greats, but prime means the absolute best. That is the standard I aim for.',
+  'I also just really like Optimus Prime.',
+]
+
 const chapters = [
   {
     label: '01 · Origin',
@@ -45,7 +52,7 @@ const chapters = [
   },
   {
     label: '05 · Off the clock',
-    text: 'I host The Growth Podcast, run The Kaizen Project, serve as PRO for the Igbo Students Union at UNILAG, play music at church and write on Medium. A life built with intention, not by accident.',
+    text: 'I host The Growth Podcast, run The Kaizen Project, lead the academic arm of ARI (Academics, Research and Industry) at ASES, the Association of Systems Engineering Students, play music at church and write on Medium. I play the piano and guitar, sing, and like playing ball.',
   },
 ]
 
@@ -64,10 +71,10 @@ const toneClass: Record<string, string> = {
 }
 
 const currently = [
+  ['STUDY', 'Systems Engineering, final year at UNILAG'],
+  ['WORK', 'Lead engineer at Nextvibe, founder of Spectroniq'],
   ['BUILD', 'Fall detection, MyPaddie and EruditeMe'],
-  ['LEARN', 'DevOps, AI/ML and ethical hacking'],
-  ['READ', 'One book per month'],
-  ['RUN', 'The Kaizen Project & The Growth Podcast'],
+  ['LEAD', 'The academic arm of ARI at ASES'],
   ['BASED', 'Lagos, Nigeria'],
 ]
 
@@ -98,14 +105,14 @@ export default function AboutPage() {
           </div>
           <div className="rounded-3xl border border-[var(--color-line-on-dark)] bg-white/[.07] p-7">
             <p className="font-mono text-[13px] opacity-70">kingsley·da·prime /ˈkɪŋzli də praɪm/</p>
-            <div className="mt-3.5 flex gap-3">
-              <span className="font-mono text-[13px] text-[var(--color-accent)]">1.</span>
-              <p className="font-heading text-2xl font-semibold leading-snug">Accountable only to God and self.</p>
-            </div>
-            <div className="mt-2.5 flex gap-3">
-              <span className="font-mono text-[13px] text-[var(--color-accent)]">2.</span>
-              <p className="opacity-80">The standard I hold myself to, quietly and consistently, every day.</p>
-            </div>
+            <ol className="mt-3.5 flex flex-col gap-3">
+              {nameMeanings.map((m, i) => (
+                <li key={m} className="flex gap-3">
+                  <span aria-hidden="true" className="pt-1 font-mono text-[13px] text-[var(--color-accent)]">{i + 1}.</span>
+                  <p className={i === 0 ? 'font-heading text-2xl font-semibold leading-snug' : 'opacity-80'}>{m}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </header>
@@ -169,7 +176,7 @@ export default function AboutPage() {
           <div className="flex flex-col gap-3.5">
             <p className="eyebrow">Right now</p>
             <h2 className="h-lg">Currently.</h2>
-            <p className="text-[var(--color-text-muted)]">A snapshot of this season, dated so it never goes stale.</p>
+            <p className="text-[var(--color-text-muted)]">A snapshot of this season.</p>
             <p className="font-mono text-xs uppercase text-[var(--color-text-muted)]">Last updated · Dec 2026</p>
           </div>
           <div className="rounded-[28px] bg-[var(--color-primary-deep)] p-2.5 text-[oklch(0.97_0.01_95)]">

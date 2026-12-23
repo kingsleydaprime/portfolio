@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import experience from '@/data/experience.json'
-import { formatRange, isCurrent, monthIndex } from '@/lib/format'
+import { byMostRecent, formatRange, isCurrent } from '@/lib/format'
 
 export default function ExperiencePreview() {
   const latest = [...experience]
     .filter((e) => e.type !== 'Founder')
-    .sort((a, b) => monthIndex(b.startDate) - monthIndex(a.startDate))
+    .sort(byMostRecent)
     .slice(0, 3)
 
   return (

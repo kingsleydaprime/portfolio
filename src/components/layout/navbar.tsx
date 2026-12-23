@@ -2,8 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { EMAIL } from '@/constants'
 import projects from '@/data/projects.json'
 import experience from '@/data/experience.json'
@@ -13,8 +13,13 @@ const navLinks = [
   { label: 'About', href: '/about' },
   { label: 'Work', href: '/projects' },
   { label: 'Experience', href: '/experience' },
-  { label: 'Kaizen', href: '/kaizen' },
-  { label: 'Podcast', href: '/podcast' },
+  { label: 'Volunteering', href: '/volunteering' },
+]
+
+const moreLinks = [
+  { label: 'Kaizen', href: '/kaizen', meta: 'Growth group' },
+  { label: 'Podcast', href: '/podcast', meta: 'The Growth Podcast' },
+  { label: 'Education', href: '/education', meta: 'UNILAG' },
 ]
 
 const menuLinks = [
@@ -28,6 +33,72 @@ const menuLinks = [
   { label: 'Podcast', href: '/podcast', meta: '' },
   { label: 'Contact', href: '/contact', meta: '' },
 ]
+
+function MoreMenu({ isActive }: { isActive: (href: string) => boolean }) {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const current = moreLinks.some((l) => isActive(l.href))
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      trigger.current?.focus()
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <div
+      ref={root}
+      className="relative"
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
+      }}
+    >
+      <button
+        ref={trigger}
+        type="button"
+        aria-expanded={open}
+        aria-controls="more-menu"
+        onClick={() => setOpen(!open)}
+        className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-sm transition-colors ${
+          current ? 'bg-[oklch(0.97_0.01_95)] text-[var(--color-primary-deep)]' : open ? 'bg-white/10 text-white' : 'text-white/75 hover:text-white'
+        }`}
+      >
+        More
+        <ChevronDown size={15} strokeWidth={2} aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <ul id="more-menu" className="absolute right-0 top-[calc(100%+14px)] w-64 rounded-2xl border border-[var(--color-line-on-dark)] bg-[var(--color-primary-deep)] p-2 shadow-[0_24px_40px_-20px_oklch(0.15_0.05_258/.8)]">
+          {moreLinks.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                onClick={() => setOpen(false)}
+                aria-current={isActive(l.href) ? 'page' : undefined}
+                className={`block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-white/10 ${isActive(l.href) ? 'text-[var(--color-accent)]' : 'text-white'}`}
+              >
+                <span className="block text-[15px] font-semibold">{l.label}</span>
+                <span className="block text-[13px] text-white/65">{l.meta}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
 
 export default function Navbar() {
   const pathname = usePathname()
@@ -62,9 +133,10 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+          <MoreMenu isActive={isActive} />
         </div>
 
-        <Link href="/contact" className="btn btn-gold hidden min-h-11 lg:inline-flex">
+        <Link href="/contact" className="btn btn-gold hidden min-h-11 whitespace-nowrap lg:inline-flex">
           Let&apos;s talk <ArrowUpRight size={18} strokeWidth={2} />
         </Link>
 
