@@ -32,7 +32,7 @@ const chapters = [
   },
   {
     label: '02 · UNILAG',
-    text: 'I am a Year 4 Systems Engineering student at the University of Lagos and a software engineer at Nextvibe, where I spent the last year building the entire backend for a social event platform from the ground up.',
+    text: 'I am a Year 5 Systems Engineering student at the University of Lagos and lead engineer at Nextvibe, where I co-built the backend for a social event platform, including its payments ledger and payouts.',
   },
   {
     label: '03 · Spectroniq',
@@ -64,7 +64,7 @@ const toneClass: Record<string, string> = {
 }
 
 const currently = [
-  ['BUILD', 'Systems programming projects in Go'],
+  ['BUILD', 'Fall detection, MyPaddie and EruditeMe'],
   ['LEARN', 'DevOps, AI/ML and ethical hacking'],
   ['READ', 'One book per month'],
   ['RUN', 'The Kaizen Project & The Growth Podcast'],
@@ -170,7 +170,7 @@ export default function AboutPage() {
             <p className="eyebrow">Right now</p>
             <h2 className="h-lg">Currently.</h2>
             <p className="text-[var(--color-text-muted)]">A snapshot of this season, dated so it never goes stale.</p>
-            <p className="font-mono text-xs uppercase text-[var(--color-text-muted)]">Last updated · Nov 2026</p>
+            <p className="font-mono text-xs uppercase text-[var(--color-text-muted)]">Last updated · Dec 2026</p>
           </div>
           <div className="rounded-[28px] bg-[var(--color-primary-deep)] p-2.5 text-[oklch(0.97_0.01_95)]">
             <dl className="rounded-[20px] border border-[var(--color-line-on-dark)] px-5 py-2 md:px-6">

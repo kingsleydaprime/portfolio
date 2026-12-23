@@ -15,7 +15,7 @@ const stack = ['Go', 'TypeScript', 'NestJS', 'PostgreSQL', 'Redis', 'Docker', 'R
 
 function Callout({ title, meta, line, className }: { title: string; meta: string; line: number; className: string }) {
   const bar = (
-    <svg width={line} height="2" aria-hidden="true" className="hidden xl:block">
+    <svg width={line} height="2" aria-hidden="true" className={className.includes('right') ? 'hidden min-[1500px]:block' : 'hidden xl:block'}>
       <line x1="0" y1="1" x2={line} y2="1" stroke="var(--color-accent)" strokeWidth="2" className="trace" />
     </svg>
   )
@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section className="on-dark blueprint relative overflow-hidden">
       <div className="wrap grid items-center gap-14 pb-16 pt-12 md:pb-20 md:pt-16 lg:grid-cols-[1.1fr_.9fr]">
-        <div className="order-2 flex flex-col gap-7 lg:order-1">
+        <div className="flex flex-col gap-7">
           <p className="eyebrow">Systems engineer &amp; builder · Lagos, Nigeria</p>
           <h1 className="h-xl">
             Kingsley
@@ -45,7 +45,7 @@ export default function Hero() {
           </h1>
           <p className="max-w-[56ch] text-lg leading-relaxed opacity-80 md:text-xl">
             I build backends, robots and products at the edges of fields. Lead engineer at Nextvibe, founder of
-            Spectroniq, Year 4 Systems Engineering at UNILAG.
+            Spectroniq, Year 5 Systems Engineering at UNILAG.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/projects" className="btn btn-gold">
@@ -65,11 +65,11 @@ export default function Hero() {
                 <span key={i} aria-hidden="true">{l}</span>
               ))}
             </span>
-            <span className="font-mono text-[13px] opacity-80">systems projects in Go</span>
+            <span className="font-mono text-[13px] opacity-80">a fall detection system</span>
           </div>
         </div>
 
-        <div className="relative order-1 w-full max-w-[440px] justify-self-center py-9 lg:order-2">
+        <div className="relative w-full max-w-[440px] justify-self-center py-9">
           <span className="anno absolute left-0 top-0">Fig. 01 — K. Ihemelandu</span>
           <span className="anno absolute right-0 top-0 hidden sm:block">Scale 1:1</span>
           <div className="rounded-[28px] border border-[var(--color-line-on-dark)] bg-white/[.08] p-2.5">
@@ -78,7 +78,7 @@ export default function Hero() {
             </div>
           </div>
           <Callout title="Lead Engineer" meta="Nextvibe · 2025→" line={60} className="-left-[150px] top-[120px]" />
-          <Callout title="Founder" meta="Spectroniq Ltd" line={50} className="-right-[136px] top-[250px] right" />
+          <Callout title="Founder" meta="Spectroniq Ltd" line={50} className="-right-5 top-[340px] min-[1500px]:-right-[136px] min-[1500px]:top-[250px]" />
           <Callout title="Host" meta="The Growth Podcast" line={40} className="-left-[120px] bottom-[70px]" />
           <div className="absolute -right-3 -top-2 grid size-24 place-items-center rounded-full bg-[var(--color-accent)] text-[oklch(0.2_0.03_70)] md:-right-10 md:size-32">
             <svg viewBox="0 0 128 128" className="badge-spin absolute inset-0 size-full" aria-hidden="true">

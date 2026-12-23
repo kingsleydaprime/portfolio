@@ -1,6 +1,7 @@
 import ProjectsClient from '@/components/projects/projects-client'
 import PageHeader from '@/components/ui/page-header'
 import { SITE_URL } from '@/constants'
+import { isDownload } from '@/lib/format'
 import projects from '@/data/projects.json'
 import { Metadata } from 'next'
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 }
 
 export default function ProjectsPage() {
-  const live = projects.filter((p) => p.liveUrl).length
+  const live = projects.filter((p) => p.liveUrl && !isDownload(p.liveUrl)).length
   const libs = projects.filter((p) => p.type.includes('Library')).length
   return (
     <main>

@@ -9,7 +9,7 @@ const TOPICS = [
   { key: 'freelance', label: 'Freelance project', prompt: 'What are we building, and by when?' },
   { key: 'collaboration', label: 'Collaboration', prompt: 'What do you have in mind?' },
   { key: 'podcast', label: 'Podcast guest', prompt: 'What conversation should we have on the show?' },
-  { key: 'kaizen', label: 'Kaizen Project', prompt: 'Attend, volunteer, partner or support? Tell me a little about you.' },
+  { key: 'kaizen', label: 'Kaizen Project', prompt: 'Join, volunteer, partner or support? Tell me a little about you.' },
   { key: 'hello', label: 'Just talk', prompt: "What's on your mind?" },
 ]
 

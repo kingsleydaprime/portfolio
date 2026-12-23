@@ -37,3 +37,6 @@ export function monthIndex(value: string) {
 }
 
 export const isCurrent = (end: string) => !end || end.toLowerCase() === 'present'
+
+/** Android builds are hosted on Google Drive, so they download rather than open a demo. */
+export const isDownload = (url: string) => url.includes('drive.google.com')

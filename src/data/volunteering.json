@@ -12,16 +12,8 @@
     "role": "Founder",
     "organization": "The Kaizen Project",
     "period": "April 2026 — Present",
-    "description": "Founded and lead The Kaizen Project, a personal development initiative built around seven core life pillars to drive continuous growth across physical, technical, spiritual, financial, and relational domains.",
+    "description": "Founded The Kaizen Project, a growth group for young people. It starts with three pillars (personal development, health awareness and community) and is building toward seven.",
     "tags": ["Leadership", "Personal Development", "Community"]
-  },
-  {
-    "id": 3,
-    "role": "Millennium Fellow (Applicant)",
-    "organization": "Millennium Fellowship — UNAI",
-    "period": "2025",
-    "description": "Applied as a Millennium Fellow under UNAI Principle 2 and SDG 3, representing The Kaizen Project as a vehicle for community health and personal development impact.",
-    "tags": ["UN", "Fellowship", "SDG 3"]
   },
   {
     "id": 4,

@@ -6,9 +6,9 @@ import projects from '@/data/projects.json'
 const find = (title: string) => projects.find((p) => p.title.startsWith(title))!
 
 export default function ProjectsPreview() {
-  const socio = find('SocioBoom')
+  const erudite = find('EruditeMe')
   const paddie = find('MyPaddie')
-  const btp = find('BTP')
+  const arete = find('Arete')
   const healer = find('json-healer')
   const pipeline = find('High-Volume')
 
@@ -24,17 +24,17 @@ export default function ProjectsPreview() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-6">
-          {/* SocioBoom */}
-          <a href={socio.liveUrl} target="_blank" rel="noopener noreferrer" className="group flex flex-col rounded-3xl border border-[var(--color-line)] bg-[var(--color-card)] p-2.5 lg:col-span-4">
+          {/* EruditeMe */}
+          <a href={erudite.liveUrl} target="_blank" rel="noopener noreferrer" className="group flex flex-col rounded-3xl border border-[var(--color-line)] bg-[var(--color-card)] p-2.5 lg:col-span-4">
             <div className="blueprint h-56 overflow-hidden rounded-2xl bg-[var(--color-primary-deep)] px-5 pt-5 sm:h-[300px] sm:px-7 sm:pt-7">
-              <Image src={socio.image} alt="SocioBoom dashboard" width={1280} height={640} className="w-full rounded-t-[10px] shadow-[0_-10px_40px_-10px_oklch(0_0_0/.5)] transition-transform duration-500 group-hover:-translate-y-1.5" />
+              <Image src={erudite.image} alt="EruditeMe home page" width={1280} height={640} className="w-full rounded-t-[10px] shadow-[0_-10px_40px_-10px_oklch(0_0_0/.5)] transition-transform duration-500 group-hover:-translate-y-1.5" />
             </div>
             <div className="flex items-start justify-between gap-4 px-3.5 pb-2.5 pt-5">
               <div>
-                <p className="anno">P-01 · Full stack · {socio.date}</p>
-                <h3 className="h-md mt-1.5">{socio.title}</h3>
+                <p className="anno">P-01 · Full stack · {erudite.date}</p>
+                <h3 className="h-md mt-1.5">{erudite.title}</h3>
                 <p className="mt-1.5 max-w-[52ch] text-[15px] text-[var(--color-text-muted)]">
-                  Social growth and scheduling on a shared content calendar, with three AI growth tools.
+                  Hard subjects cut into 3 to 4 minute bites, with quizzes, streaks and code you run in the browser.
                 </p>
               </div>
               <span className="btn btn-gold min-h-10 flex-none px-3.5 text-sm">Live demo <ArrowUpRight size={16} strokeWidth={2} /></span>
@@ -58,19 +58,19 @@ export default function ProjectsPreview() {
             </div>
           </a>
 
-          {/* BTP */}
-          <a href={btp.githubUrl} target="_blank" rel="noopener noreferrer" className="flex flex-col gap-4 rounded-3xl bg-[var(--color-text)] p-7 text-[oklch(0.95_0.01_95)] lg:col-span-2">
-            <p className="anno text-[var(--color-accent)]">P-03 · Open source · {btp.date}</p>
-            <p className="rounded-xl border border-white/10 bg-white/[.06] p-3.5 font-mono text-[13px] leading-[1.7]">
-              <span className="opacity-50">coach&gt;</span> What does the inner loop visit on its second pass?
-              <br />
-              <span className="text-[var(--color-accent)]">you&gt;</span> Every node left of mid…
-              <br />
-              <span className="opacity-50">coach&gt;</span> Good. And its cost?
-            </p>
+          {/* Arete */}
+          <a href={arete.liveUrl} target="_blank" rel="noopener noreferrer" className="flex flex-col justify-between gap-5 rounded-3xl bg-[var(--color-text)] p-7 text-[oklch(0.95_0.01_95)] lg:col-span-2">
+            <p className="anno text-[var(--color-accent)]">P-03 · Android app · {arete.date}</p>
+            <div className="flex items-end gap-1.5 font-mono" aria-label="Ranks F to SSS">
+              {['F', 'C', 'A', 'S'].map((r, i) => (
+                <span key={r} className="rounded-md border border-white/20" style={{ fontSize: 12 + i * 2, padding: `${6 + i}px ${8 + i}px` }}>{r}</span>
+              ))}
+              <span className="rounded-md bg-[var(--color-accent)] px-3 py-2.5 text-[22px] font-semibold text-[oklch(0.2_0.03_70)]">SSS</span>
+            </div>
             <div>
-              <h3 className="h-md">BTP · Big Tech Prep</h3>
-              <p className="mt-1.5 text-sm opacity-75">Socratic AI coach, semantic job matching, live mock interviews.</p>
+              <h3 className="h-md">{arete.title}</h3>
+              <p className="mt-1.5 text-sm opacity-75">Daily quests, XP, streaks and ranks for your spiritual, physical and mental life.</p>
+              <span className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-accent)]">Download APK <ArrowUpRight size={16} strokeWidth={2} /></span>
             </div>
           </a>
 

@@ -6,7 +6,7 @@ import volunteering from '@/data/volunteering.json'
 const bars = [30, 70, 100, 55, 85, 40, 75, 50, 90, 35]
 
 export default function Others() {
-  const roles = volunteering.filter((v) => v.organization !== 'The Kaizen Project' && !v.role.includes('Applicant'))
+  const roles = volunteering.filter((v) => v.organization !== 'The Kaizen Project')
 
   return (
     <section id="others" className="py-20 md:py-28">
@@ -21,7 +21,7 @@ export default function Others() {
             <p className="anno">Initiative · Founded 2026</p>
             <div>
               <h3 className="h-md text-[32px]">The Kaizen Project</h3>
-              <p className="mt-2 opacity-80">Growth should be shared, not hoarded. Six sessions, 100+ lives, aligned with SDG 3.</p>
+              <p className="mt-2 opacity-80">Growth should be shared, not hoarded. A growth group starting with three pillars and building toward seven.</p>
             </div>
           </Link>
           <Link href="/podcast" className="flex flex-col justify-between gap-5 rounded-3xl border border-[var(--color-line)] bg-[var(--color-accent-soft)] p-7">

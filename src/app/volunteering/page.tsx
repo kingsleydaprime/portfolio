@@ -7,11 +7,11 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Volunteering | kingsleydaprime',
   description:
-    'Community involvement and volunteering work by Kingsley Ihemelandu — The Kaizen Project, Millennium Fellowship, Cowrywise Ambassador, and more.',
+    'Community involvement and volunteering work by Kingsley Ihemelandu — The Kaizen Project, Cowrywise Ambassador, and more.',
   openGraph: {
     title: 'Volunteering | kingsleydaprime',
     description:
-      'Community involvement and volunteering work by Kingsley Ihemelandu — The Kaizen Project, Millennium Fellowship, Cowrywise Ambassador, and more.',
+      'Community involvement and volunteering work by Kingsley Ihemelandu — The Kaizen Project, Cowrywise Ambassador, and more.',
     url: `${SITE_URL}/volunteering`,
     images: [{ url: '/og-image.webp', width: 1200, height: 630 }],
   },

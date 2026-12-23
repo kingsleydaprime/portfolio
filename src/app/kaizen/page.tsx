@@ -5,7 +5,7 @@ import { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'The Kaizen Project',
   description:
-    'The Kaizen Project — a community impact initiative by Kingsley Ihemelandu focused on personal development and health awareness. Aligned with SDG 3 and UNAI Principle 2.',
+    'The Kaizen Project — a community impact initiative by Kingsley Ihemelandu focused on personal development and health awareness. Aligned with SDG 3.',
   openGraph: {
     title: 'The Kaizen Project | kingsleydaprime',
     description:
@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 }
 
 const stats = [
-  { value: '100+', label: 'Target lives', accent: false },
-  { value: '6', label: 'Sessions planned', accent: false },
+  { value: '3', label: 'Pillars to start', accent: false },
+  { value: '7', label: 'Pillars in the full vision', accent: false },
   { value: 'SDG 3', label: 'Good health & well-being', accent: true },
-  { value: 'UNAI 2', label: 'Core principle', accent: true },
+  { value: '2026', label: 'Founded', accent: true },
 ]
 
 const pillars = [
@@ -35,7 +35,7 @@ const pillars = [
 ]
 
 const ways = [
-  { label: 'Attend a session', topic: 'kaizen' },
+  { label: 'Join the group', topic: 'kaizen' },
   { label: 'Volunteer', topic: 'kaizen' },
   { label: 'Partner or support', topic: 'kaizen' },
 ]
@@ -57,20 +57,18 @@ export default function KaizenPage() {
               <b className="text-white">kai·zen</b>, the Japanese philosophy of continuous improvement. Small, consistent steps toward becoming better.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="#join" className="btn btn-gold">Join a session</a>
+              <a href="#join" className="btn btn-gold">Join the group</a>
               <a href="#pillars" className="btn btn-ghost">Our pillars</a>
             </div>
           </div>
-          <div aria-hidden="true" className="grid h-48 grid-cols-6 items-end gap-2 md:h-[300px]">
-            {[16, 30, 45, 60, 78, 100].map((h) => (
-              <i key={h} className="block rounded-t-lg bg-[linear-gradient(180deg_in_oklch,var(--color-accent),oklch(0.6_0.12_60))]" style={{ height: `${h}%` }} />
+          <div aria-hidden="true" className="grid h-48 grid-cols-7 items-end gap-2 md:h-[300px]">
+            {[16, 28, 41, 55, 69, 84, 100].map((h, i) => (
+              <i key={h} className="block rounded-t-lg bg-[linear-gradient(180deg_in_oklch,var(--color-accent),oklch(0.6_0.12_60))]" style={{ height: `${h}%`, opacity: i < 3 ? 1 : 0.22 }} />
             ))}
           </div>
         </div>
         <div className="border-t border-[var(--color-line-on-dark)] bg-[var(--color-primary-deep)]">
-          <div className="wrap grid grid-cols-6 gap-2 py-3.5">
-            {[1, 2, 3, 4, 5, 6].map((n) => <span key={n} className="anno">S·{String(n).padStart(2, '0')}</span>)}
-          </div>
+          <p className="wrap anno py-3.5">Starting with 3 pillars · building toward 7</p>
         </div>
       </header>
 
@@ -81,14 +79,14 @@ export default function KaizenPage() {
             <h2 className="h-lg">Growth should be <span className="italic text-[var(--color-primary)]">shared,</span> not hoarded.</h2>
             <p className="text-lg text-[var(--color-text-muted)]">
               The insights, habits and frameworks that help people grow should not stay locked in books or behind paywalls.
-              We run sessions on personal development and health awareness for young people who need more than information:
+              Kaizen started as a group for young people who need more than information on personal development and health:
               community, accountability and honest conversation.
             </p>
             <p className="border-t border-[var(--color-line)] pt-5 font-heading text-2xl font-semibold">This is not a lecture series. It is a space to grow together.</p>
           </div>
           <div className="card p-2">
             <div className="rounded-xl bg-[var(--color-surface)] p-5 md:p-6">
-              <p className="anno">Target sheet</p>
+              <p className="anno">At a glance</p>
               <dl className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl bg-[var(--color-line)]">
                 {stats.map((s) => (
                   <div key={s.label} className="flex flex-col-reverse bg-[var(--color-card)] p-4 md:p-5">
@@ -106,7 +104,7 @@ export default function KaizenPage() {
         <div className="wrap flex flex-col gap-9">
           <div className="flex flex-col gap-3.5">
             <p className="eyebrow">What we stand on</p>
-            <h2 className="h-lg">Three pillars.</h2>
+            <h2 className="h-lg">Three pillars to start.</h2>
           </div>
           <div className="grid items-end gap-4 md:grid-cols-3">
             {pillars.map((p) => (
@@ -124,23 +122,11 @@ export default function KaizenPage() {
 
       <section className="py-20 md:py-28">
         <div className="wrap grid items-center gap-14 lg:grid-cols-2">
-          <article className="relative rounded-3xl border border-[var(--color-line)] bg-[var(--color-card)] p-8">
-            <div aria-hidden="true" className="absolute -top-7 right-6 grid size-[116px] -rotate-12 place-items-center rounded-full border-[3px] border-double border-[var(--color-accent-ink)] bg-[var(--color-background)] text-center font-mono text-[11px] font-semibold leading-snug text-[var(--color-accent-ink)]">
-              SUBMITTED
-              <br />
-              UNAI
-            </div>
-            <p className="anno">Recognition</p>
-            <h2 className="h-md mt-2.5 text-[34px]">Millennium Fellowship</h2>
-            <p className="mt-3 text-[var(--color-text-muted)]">
-              The Kaizen Project was the flagship initiative of a Millennium Fellowship application under the United Nations
-              Academic Impact, aligned with SDG 3 (Good Health and Well-being) and UNAI Principle 2. The application targets
-              100 lives reached across 6 structured sessions.
-            </p>
-          </article>
-          <div id="join" className="flex scroll-mt-24 flex-col gap-4">
+          <div className="flex flex-col gap-4">
             <p className="eyebrow">Be part of this</p>
             <h2 className="h-lg" style={{ fontSize: 'clamp(2rem, 3.4vw, 2.75rem)' }}>The more people in the room, the better the room gets.</h2>
+          </div>
+          <div id="join" className="flex scroll-mt-24 flex-col gap-4">
             <p className="text-[var(--color-text-muted)]">Collaborate, support, or just come and learn. Pick a way in:</p>
             <div className="flex flex-wrap gap-2">
               {ways.map((w) => (

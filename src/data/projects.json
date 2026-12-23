@@ -1,14 +1,14 @@
 [
   {
-    "id": 6,
-    "title": "SocioBoom",
-    "description": "A social media growth and scheduling platform — post scheduling on a shared content calendar, team collaboration, and three AI-powered growth tools: Review Poster, Pain-Point Discovery, and Content Strategy.",
+    "id": 19,
+    "title": "EruditeMe",
+    "description": "A phone-first learning app that cuts technical lessons into 3 to 4 minute bites with quizzes, streaks and points. JavaScript, TypeScript and Python exercises run in the browser, and lessons you have already opened work offline.",
     "type": ["Full Stack"],
     "language": ["TypeScript"],
-    "tools": ["Next.js", "Express", "Prisma", "PostgreSQL"],
+    "tools": ["Next.js", "Supabase", "Pyodide", "Tailwind CSS", "PWA"],
     "date": "2026",
-    "image": "/images/projects/socioboom.png",
-    "liveUrl": "https://socioboom.spectroniqlimited.com",
+    "image": "/images/projects/eruditeme.png",
+    "liveUrl": "https://eruditeme.vercel.app",
     "githubUrl": "",
     "featured": true
   },
@@ -23,6 +23,58 @@
     "image": "/images/projects/mypaddie.png",
     "liveUrl": "https://mypaddie.spectroniqlimited.com",
     "githubUrl": "https://github.com/kingsleydaprime/mypaddie",
+    "featured": true
+  },
+  {
+    "id": 7,
+    "title": "Arete",
+    "description": "A gamified self-development Android app inspired by Solo Leveling — daily quests across Spiritual, Physical, and Mental pillars, XP, streaks, and ranks from F to SSS.",
+    "type": ["Mobile", "Full Stack"],
+    "language": ["TypeScript"],
+    "tools": ["React Native", "Expo", "NestJS"],
+    "date": "2026",
+    "image": "",
+    "liveUrl": "https://drive.google.com/file/d/1nk2dwokmrhvmvtKGVKDPE14k0N7kfElZ/view",
+    "githubUrl": "",
+    "featured": true
+  },
+  {
+    "id": 14,
+    "title": "json-healer",
+    "description": "Zero-dependency TypeScript utility that repairs malformed JSON from LLM output — markdown fences, chatter, trailing commas, truncated structures, smart quotes — and returns valid, typed parsed JSON.",
+    "type": ["Library", "Open Source"],
+    "language": ["TypeScript"],
+    "tools": ["Vitest", "tsup"],
+    "date": "2026",
+    "image": "/images/projects/json-healer.png",
+    "liveUrl": "https://www.npmjs.com/package/@spectroniqltd/json-healer",
+    "githubUrl": "https://github.com/spectroniqltd/json-healer",
+    "featured": true
+  },
+  {
+    "id": 17,
+    "title": "High-Volume Data Pipeline",
+    "description": "A pipeline that ingests large CSV datasets, distributes work through RabbitMQ to 6 parallel consumers, and batch-inserts into MySQL — processing 5.8M rows per run. Uniqueness is enforced in the application layer rather than the database to keep inserts fast under parallel load, Flyway manages schema migrations, and the whole stack runs reproducibly under Docker Compose.",
+    "type": ["Backend", "Data Engineering"],
+    "language": ["Java"],
+    "tools": ["Java", "RabbitMQ", "MySQL", "Flyway", "Docker Compose"],
+    "date": "2026",
+    "image": "/images/projects/record-id-generator.png",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/kingsleydaprime/record-id-generator-java",
+    "featured": false
+  },
+  {
+    "id": 6,
+    "title": "SocioBoom",
+    "description": "A social media growth and scheduling platform — post scheduling on a shared content calendar, team collaboration, and three AI-powered growth tools: Review Poster, Pain-Point Discovery, and Content Strategy.",
+    "type": ["Full Stack"],
+    "language": ["TypeScript"],
+    "tools": ["Next.js", "Express", "Prisma", "PostgreSQL"],
+    "date": "2026",
+    "image": "/images/projects/socioboom.png",
+    "liveUrl": "https://socioboom.spectroniqlimited.com",
+    "githubUrl": "",
     "featured": true
   },
   {
@@ -43,32 +95,6 @@
     "image": "",
     "liveUrl": "",
     "githubUrl": "https://github.com/spectroniqltd/btp",
-    "featured": true
-  },
-  {
-    "id": 7,
-    "title": "Arete",
-    "description": "A gamified self-development Android app inspired by Solo Leveling — daily quests across Spiritual, Physical, and Mental pillars, XP, streaks, and ranks from F to SSS.",
-    "type": ["Mobile", "Full Stack"],
-    "language": ["TypeScript"],
-    "tools": ["React Native", "Expo", "NestJS"],
-    "date": "2026",
-    "image": "",
-    "liveUrl": "",
-    "githubUrl": "",
-    "featured": false
-  },
-  {
-    "id": 19,
-    "title": "EruditeMe",
-    "description": "A phone-first learning app that cuts technical lessons into 3 to 4 minute bites with quizzes, streaks and points. JavaScript, TypeScript and Python exercises run in the browser, and lessons you have already opened work offline.",
-    "type": ["Full Stack"],
-    "language": ["TypeScript"],
-    "tools": ["Next.js", "Supabase", "Pyodide", "Tailwind CSS", "PWA"],
-    "date": "2026",
-    "image": "/images/projects/eruditeme.png",
-    "liveUrl": "https://eruditeme.vercel.app",
-    "githubUrl": "",
     "featured": true
   },
   {
@@ -143,7 +169,7 @@
     "type": ["Systems", "Backend"],
     "language": ["Go"],
     "tools": ["Go", "TCP"],
-    "date": "2024",
+    "date": "2026",
     "image": "",
     "liveUrl": "",
     "githubUrl": "https://github.com/kingsleydaprime/go-http-server",
@@ -222,19 +248,6 @@
     "featured": true
   },
   {
-    "id": 14,
-    "title": "json-healer",
-    "description": "Zero-dependency TypeScript utility that repairs malformed JSON from LLM output — markdown fences, chatter, trailing commas, truncated structures, smart quotes — and returns valid, typed parsed JSON.",
-    "type": ["Library", "Open Source"],
-    "language": ["TypeScript"],
-    "tools": ["Vitest", "tsup"],
-    "date": "2026",
-    "image": "/images/projects/json-healer.png",
-    "liveUrl": "https://www.npmjs.com/package/@spectroniqltd/json-healer",
-    "githubUrl": "https://github.com/spectroniqltd/json-healer",
-    "featured": true
-  },
-  {
     "id": 16,
     "title": "Gees Arise",
     "description": "An accountability app for a small, tight-knit friend circle — set personal tasks, attach proof, and let your circle audit whether you actually did them. Miss it or fake it and you land in the Hall of Shame until the group votes you clear.",
@@ -259,18 +272,5 @@
     "liveUrl": "https://www.npmjs.com/package/@spectroniqltd/strictenv",
     "githubUrl": "https://github.com/spectroniqltd/strictenv",
     "featured": true
-  },
-  {
-    "id": 17,
-    "title": "High-Volume Data Pipeline",
-    "description": "A pipeline that ingests large CSV datasets, distributes work through RabbitMQ to 6 parallel consumers, and batch-inserts into MySQL — processing 5.8M rows per run. Uniqueness is enforced in the application layer rather than the database to keep inserts fast under parallel load, Flyway manages schema migrations, and the whole stack runs reproducibly under Docker Compose.",
-    "type": ["Backend", "Data Engineering"],
-    "language": ["Java"],
-    "tools": ["Java", "RabbitMQ", "MySQL", "Flyway", "Docker Compose"],
-    "date": "2026",
-    "image": "/images/projects/record-id-generator.png",
-    "liveUrl": "",
-    "githubUrl": "https://github.com/kingsleydaprime/record-id-generator-java",
-    "featured": false
   }
 ]

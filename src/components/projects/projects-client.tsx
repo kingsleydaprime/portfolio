@@ -3,6 +3,7 @@
 import Image from 'next/image'
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, Code2, Search, X } from 'lucide-react'
+import { isDownload } from '@/lib/format'
 
 type Project = {
   id: number
@@ -68,7 +69,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
                 <ul className="flex flex-wrap gap-1.5">{spotlight.tools.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
                 <div className="flex flex-wrap gap-2.5">
                   {spotlight.liveUrl && (
-                    <a href={spotlight.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">Open live demo <ArrowUpRight size={18} strokeWidth={2} /></a>
+                    <a href={spotlight.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">{isDownload(spotlight.liveUrl) ? 'Download APK' : 'Open live demo'} <ArrowUpRight size={18} strokeWidth={2} /></a>
                   )}
                   {spotlight.githubUrl && (
                     <a href={spotlight.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Code2 size={18} strokeWidth={2} /> Source</a>
@@ -132,7 +133,7 @@ export default function ProjectsClient({ projects }: { projects: Project[] }) {
                     <ul className="flex flex-wrap gap-1.5">{p.tools.slice(0, 5).map((t) => <li key={t} className="tag">{t}</li>)}</ul>
                     {(p.liveUrl || p.githubUrl) && (
                       <div className="flex gap-4 border-t border-[var(--color-line)] pt-3 text-sm font-semibold">
-                        {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[var(--color-primary)] hover:underline">Live demo <ArrowUpRight size={16} strokeWidth={2} /></a>}
+                        {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[var(--color-primary)] hover:underline">{isDownload(p.liveUrl) ? 'Download APK' : 'Live demo'} <ArrowUpRight size={16} strokeWidth={2} /></a>}
                         {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[var(--color-text-muted)] hover:underline">Source <Code2 size={16} strokeWidth={2} /></a>}
                       </div>
                     )}
