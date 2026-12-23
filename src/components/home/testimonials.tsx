@@ -9,10 +9,10 @@ export default function Testimonials() {
 
   return (
     <section id="testimonials" className="bg-[var(--color-surface)] py-20 md:py-28">
-      <div className="wrap grid items-start gap-14 lg:grid-cols-[1fr_2fr]">
+      <div className="wrap grid grid-cols-1 items-start gap-14 lg:grid-cols-[1fr_2fr]">
         <div className="flex flex-col gap-4">
           <p className="eyebrow">Kind words</p>
-          <div role="tablist" aria-label="Testimonials" className="flex gap-2 overflow-x-auto lg:flex-col">
+          <div role="tablist" aria-label="Testimonials" className="flex gap-2 overflow-x-auto max-lg:pr-12 max-lg:[mask-image:linear-gradient(90deg,black_calc(100%_-_3rem),transparent)] lg:flex-col">
             {testimonials.map((q, i) => (
               <button
                 key={q.id}
