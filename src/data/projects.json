@@ -65,6 +65,19 @@
     "featured": false
   },
   {
+    "id": 21,
+    "title": "my-applicant",
+    "description": "An open source app that finds jobs, hackathons, scholarships and research posts, scores each one against your real profile, and writes a CV for it. It runs on your own computer with the AI model you choose. Code checks every CV line against your profile, and what is not there is removed or flagged.",
+    "type": ["Full Stack", "Open Source"],
+    "language": ["TypeScript"],
+    "tools": ["Node.js", "SQLite", "Vercel AI SDK", "Zod", "Playwright"],
+    "date": "2026",
+    "image": "/images/projects/my-applicant.png",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/kingsleydaprime/my-applicant",
+    "featured": true
+  },
+  {
     "id": 6,
     "title": "SocioBoom",
     "description": "A social media growth and scheduling platform — post scheduling on a shared content calendar, team collaboration, and three AI-powered growth tools: Review Poster, Pain-Point Discovery, and Content Strategy.",
