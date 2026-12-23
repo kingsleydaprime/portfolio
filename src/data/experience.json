@@ -18,7 +18,7 @@
     "location": "Lagos, Nigeria (Hybrid)",
     "startDate": "2025-01",
     "endDate": "Present",
-    "description": "Spearheaded Nextvibe, an event discovery platform based on user interests and location. Built and deployed a production NestJS backend covering 11 API modules with PostgreSQL, Redis caching, Swagger docs, and CI/CD through GitHub Actions and Docker. Integrated AI for gamification and recommendation systems and secured VPS access with firewall and SSH hardening.",
+    "description": "Lead engineer on Nextvibe, an event discovery platform based on user interests and location. Co-built its production NestJS backend, with 25 API modules on PostgreSQL, Redis caching, Swagger docs, and CI/CD through GitHub Actions and Docker. Built its money ledger, organizer payouts and AI game generation, plus the payouts, wishlist and many of the game features in the Next.js client. Secured the VPS with firewall and SSH hardening.",
     "tags": ["NestJS", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "AI"]
   },
   {
