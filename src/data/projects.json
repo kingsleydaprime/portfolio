@@ -113,10 +113,10 @@
   {
     "id": 1,
     "title": "UNILAG Map",
-    "description": "Built an interactive University of Lagos map using React and Canvas. Applied Dijkstra's algorithm for optimal pathfinding, providing a foundation for motion planning and coordination logic in autonomous systems.",
+    "description": "An interactive University of Lagos map built with React and SVG. It uses Dijkstra's algorithm to find the shortest route between campus locations and animates the walk along it.",
     "type": ["Frontend", "Academic"],
-    "language": ["JavaScript", "React"],
-    "tools": ["React", "Canvas", "Algorithms"],
+    "language": ["TypeScript"],
+    "tools": ["Next.js", "React", "SVG", "Algorithms"],
     "date": "2024",
     "image": "/images/projects/unilag-map.png",
     "liveUrl": "https://unilag-pathfinder.vercel.app",
