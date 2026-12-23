@@ -3,17 +3,17 @@ import Link from 'next/link'
 import { Metadata } from 'next'
 import EpisodePicker, { NowPlaying } from '@/components/podcast/episode-picker'
 import episodes from '@/data/episodes.json'
-import { KEYWORDS, SITE_URL } from '@/constants'
+import { KEYWORDS, PODCAST, SITE_URL } from '@/constants'
 
 export const metadata: Metadata = {
   title: 'The Growth Podcast',
   keywords: KEYWORDS,
   description:
-    'The Growth Podcast — conversations about tech, faith, personal development and the journey of becoming, hosted by Kingsley Ihemelandu.',
+    'The Growth Podcast — conversations about faith, personal growth and the journey of becoming, hosted by Kingsley Ihemelandu.',
   openGraph: {
     title: 'The Growth Podcast | kingsleydaprime',
     description:
-      'Conversations about tech, faith, personal development and the journey of becoming.',
+      'Conversations about faith, personal growth and the journey of becoming.',
     url: `${SITE_URL}/podcast`,
     // TODO: Implement OG Image
     images: [{ url: '/og-image.webp', width: 1200, height: 630 }],
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'The Growth Podcast | kingsleydaprime',
-    description: 'Conversations about tech, faith, personal development and the journey of becoming.',
+    description: 'Conversations about faith, personal growth and the journey of becoming.',
     images: ['/og-image.webp'],
   },
 }
@@ -43,18 +43,7 @@ const platforms = [
 //   },
 ]
 
-const topics = [
-  'Personal Development',
-  'Faith & Purpose',
-  'Tech & Engineering',
-  'Entrepreneurship',
-  'Mental Health',
-  'Productivity',
-  'Career Growth',
-  'Relationships',
-  'Leadership',
-  'Learning & Growth',
-]
+const topics = ['Faith', 'Identity', 'Peace', 'Forgiveness', 'Mindset', 'Habits', 'Self-reflection', 'Courage']
 
 export default function PodcastPage() {
   const latest = episodes[0]
@@ -77,7 +66,7 @@ export default function PodcastPage() {
           <div className="flex flex-col gap-6">
             <p className="eyebrow">Podcast · learning out loud</p>
             <h1 className="h-xl" style={{ fontSize: 'clamp(2.75rem, 5.6vw, 5rem)' }}>
-              Real talk about tech, faith and <span className="italic text-[var(--color-accent)]">becoming.</span>
+              Real talk about faith, growth and <span className="italic text-[var(--color-accent)]">becoming.</span>
             </h1>
             <NowPlaying episode={latest} />
             <div className="flex flex-wrap gap-2.5">
@@ -95,7 +84,7 @@ export default function PodcastPage() {
         {[topics.slice(0, half), topics.slice(half)].map((row, r) => (
           <div key={r} className="marquee">
             <ul className={`marquee-track gap-2.5 ${r ? 'reverse' : ''}`}>
-              {[...row, ...row].map((t, i) => <li key={i} aria-hidden={i >= row.length} className="chip cursor-default">{t}</li>)}
+              {Array.from({ length: 12 }, () => row).flat().map((t, i) => <li key={i} aria-hidden={i >= row.length} className="chip cursor-default">{t}</li>)}
             </ul>
           </div>
         ))}
@@ -112,7 +101,7 @@ export default function PodcastPage() {
             </p>
             <p className="font-heading text-[22px] font-semibold">If you are building something, a career, a product, a life, this show is for you.</p>
           </div>
-          <EpisodePicker episodes={episodes} />
+          <EpisodePicker episodes={episodes.slice(0, 3)} total={episodes.length} allHref={PODCAST.rss} />
         </div>
       </section>
 

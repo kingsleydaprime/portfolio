@@ -37,15 +37,14 @@ export function NowPlaying({ episode }: { episode: Episode }) {
   )
 }
 
-export default function EpisodePicker({ episodes }: { episodes: Episode[] }) {
+export default function EpisodePicker({ episodes, total, allHref }: { episodes: Episode[]; total: number; allHref: string }) {
   const [active, setActive] = useState(0)
-  const total = episodes.reduce((n, e) => n + e.minutes, 0)
 
   return (
     <div>
       <div className="mb-3.5 flex items-end justify-between">
-        <p className="eyebrow">Episodes</p>
-        <span className="font-mono text-xs uppercase text-[var(--color-text-muted)]">{episodes.length} episodes · {total} min</span>
+        <p className="eyebrow">Latest episodes</p>
+        <span className="font-mono text-xs uppercase text-[var(--color-text-muted)]">{episodes.length} of {total}</span>
       </div>
       <ol className="border-t border-[var(--color-line-strong)]">
         {episodes.map((e, i) => {
@@ -76,6 +75,9 @@ export default function EpisodePicker({ episodes }: { episodes: Episode[] }) {
           )
         })}
       </ol>
+      <a href={allHref} target="_blank" rel="noopener noreferrer" className="btn btn-navy mt-7">
+        See all {total} episodes <ArrowUpRight size={18} strokeWidth={2} />
+      </a>
     </div>
   )
 }
