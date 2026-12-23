@@ -1,139 +1,111 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
-import { ChevronDown, Menu, X } from 'lucide-react'
-
-const homeDropdownLinks = [
-  { label: 'About Me', href: '/#about' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Services', href: '/#services' },
-  { label: 'Volunteering', href: '/#volunteering' },
-  { label: 'Testimonials', href: '/#testimonials' },
-  { label: 'Others', href: '/#others' },
-]
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { EMAIL } from '@/constants'
+import projects from '@/data/projects.json'
+import experience from '@/data/experience.json'
 
 const navLinks = [
-  { label: 'Home', href: '/', dropdown: true },
+  { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
+  { label: 'Work', href: '/projects' },
   { label: 'Experience', href: '/experience' },
-  { label: 'Education', href: '/education' },
+  { label: 'Kaizen', href: '/kaizen' },
+  { label: 'Podcast', href: '/podcast' },
+]
+
+const menuLinks = [
+  { label: 'Home', href: '/', meta: '' },
+  { label: 'About', href: '/about', meta: 'Story' },
+  { label: 'Work', href: '/projects', meta: String(projects.length) },
+  { label: 'Experience', href: '/experience', meta: String(experience.length) },
+  { label: 'Education', href: '/education', meta: 'UNILAG' },
+  { label: 'Volunteering', href: '/volunteering', meta: '' },
+  { label: 'Kaizen', href: '/kaizen', meta: '改善' },
+  { label: 'Podcast', href: '/podcast', meta: '' },
+  { label: 'Contact', href: '/contact', meta: '' },
 ]
 
 export default function Navbar() {
-  const [dropdownOpen, setDropdownOpen] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [open])
+
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-primary)] border-b border-white/10">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-
-        {/* Logo */}
-        <Link
-          href="/"
-          className="font-heading text-xl font-bold text-white"
-        >
-          kingsleydaprime.
+    <header className="on-dark sticky top-0 z-50 border-b border-[var(--color-line-on-dark)] bg-[var(--color-primary)]/95 backdrop-blur">
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-[80rem] items-center justify-between gap-6 px-5 md:h-[72px] md:px-10">
+        <Link href="/" className="font-heading text-xl font-bold tracking-tight md:text-[22px]">
+          kingsleydaprime<span className="text-[var(--color-accent)]">.</span>
         </Link>
 
-        {/* Desktop Nav - Center */}
-        <div className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-          {navLinks.map((link) =>
-            link.dropdown ? (
-              <div key={link.href} className="relative">
-                <button
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-1 text-sm text-white/80 hover:text-white transition-colors"
-                >
-                  Home <ChevronDown size={14} />
-                </button>
-
-                {dropdownOpen && (
-                  <div className="absolute top-8 left-0 w-48 bg-white border border-gray-100 rounded-lg shadow-lg py-2 z-50">
-                    {homeDropdownLinks.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setDropdownOpen(false)}
-                        className="block px-4 py-2 text-sm text-[var(--color-text)] hover:bg-[var(--color-surface)] hover:text-[var(--color-primary)] transition-colors"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-sm text-white/80 hover:text-white transition-colors"
-              >
-                {link.label}
-              </Link>
-            )
-          )}
-        </div>
-
-        {/* Contact Button - Right */}
-        <div className="hidden md:flex items-center">
-          <Link
-            href="/contact"
-            className="px-5 py-2 text-sm font-medium rounded-lg bg-[var(--color-accent)] text-white hover:opacity-90 transition-opacity"
-          >
-            Contact
-          </Link>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-white"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="md:hidden bg-[var(--color-primary)] border-t border-white/10 px-6 py-4 flex flex-col gap-4">
-          <p className="text-xs uppercase tracking-widest text-white/50">
-            Sections
-          </p>
-          {homeDropdownLinks.map((link) => (
+        <div className="hidden items-center gap-1 rounded-full border border-[var(--color-line-on-dark)] bg-white/5 p-[5px] lg:flex">
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="text-sm text-white/80 hover:text-white"
+              aria-current={isActive(link.href) ? 'page' : undefined}
+              className={`rounded-full px-3.5 py-2 text-sm transition-colors ${
+                isActive(link.href)
+                  ? 'bg-[oklch(0.97_0.01_95)] text-[var(--color-primary-deep)]'
+                  : 'text-white/75 hover:text-white'
+              }`}
             >
               {link.label}
             </Link>
           ))}
-          <div className="border-t border-white/10 pt-4 flex flex-col gap-4">
-            {navLinks.filter((l) => !l.dropdown).map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="text-sm text-white/80 hover:text-white"
-              >
-                {link.label}
-              </Link>
+        </div>
+
+        <Link href="/contact" className="btn btn-gold hidden min-h-11 lg:inline-flex">
+          Let&apos;s talk <ArrowUpRight size={18} strokeWidth={2} />
+        </Link>
+
+        <button
+          type="button"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className={`grid size-11 place-items-center rounded-xl border lg:hidden ${
+            open ? 'border-transparent bg-[var(--color-accent)] text-[oklch(0.2_0.03_70)]' : 'border-[var(--color-line-on-dark)]'
+          }`}
+        >
+          <span className="swap">
+            {open ? <X size={20} strokeWidth={1.75} /> : <Menu size={20} strokeWidth={1.75} />}
+          </span>
+        </button>
+      </nav>
+
+      {open && (
+        <div className="on-dark blueprint fixed inset-x-0 bottom-0 top-16 flex flex-col overflow-y-auto px-5 pb-6 lg:hidden">
+          <ul className="mt-4 flex flex-1 flex-col">
+            {menuLinks.map((link, i) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  className="flex items-baseline gap-3.5 border-b border-[var(--color-line-on-dark)] py-3"
+                >
+                  <span className="w-6 font-mono text-xs text-[var(--color-accent)]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className={`flex-1 font-heading text-[30px] font-bold leading-tight ${isActive(link.href) ? 'italic text-[var(--color-accent)]' : ''}`}>
+                    {link.label}
+                  </span>
+                  <span className="font-mono text-[11px] uppercase opacity-60">{link.meta}</span>
+                </Link>
+              </li>
             ))}
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="px-5 py-2 text-sm font-medium rounded-lg bg-[var(--color-accent)] text-white text-center"
-            >
-              Contact
-            </Link>
-          </div>
+          </ul>
+          <a href={`mailto:${EMAIL}`} className="btn btn-gold mt-6">{EMAIL}</a>
         </div>
       )}
-    </nav>
+    </header>
   )
 }

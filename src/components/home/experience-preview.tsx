@@ -1,91 +1,56 @@
 import Link from 'next/link'
-import { ArrowRight, Briefcase } from 'lucide-react'
-import experiences from '@/data/experience.json'
+import experience from '@/data/experience.json'
+import { formatRange, isCurrent, monthIndex } from '@/lib/format'
 
 export default function ExperiencePreview() {
-  const preview = experiences.slice(0, 3)
+  const latest = [...experience]
+    .filter((e) => e.type !== 'Founder')
+    .sort((a, b) => monthIndex(b.startDate) - monthIndex(a.startDate))
+    .slice(0, 3)
 
   return (
-    <section id="experience" className="py-24 bg-[var(--color-surface)]">
-      <div className="max-w-6xl mx-auto px-6">
-
-        {/* Header */}
-        <div className="flex items-end justify-between mb-12">
-          <div className="flex flex-col gap-2">
-            <span className="text-sm uppercase tracking-widest text-[var(--color-accent)] font-medium">
-              Experience
-            </span>
-            <h2 className="font-heading text-4xl font-bold text-[var(--color-primary)]">
-              Where I've Worked
-            </h2>
-          </div>
-          <Link
-            href="/experience"
-            className="hidden md:flex items-center gap-2 text-sm text-[var(--color-primary)] font-medium hover:gap-3 transition-all"
-          >
-            View All <ArrowRight size={16} />
-          </Link>
+    <section id="experience" className="py-20 md:py-28">
+      <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.6fr]">
+        <div className="flex flex-col gap-4 self-start lg:sticky lg:top-28">
+          <p className="eyebrow">Experience</p>
+          <h2 className="h-lg">Where I&apos;ve shipped.</h2>
+          <p className="text-[var(--color-text-muted)]">
+            {experience.length} roles across Lagos, Ghana, the UK and remote teams. The three most recent:
+          </p>
+          <Link href="/experience" className="btn btn-ghost self-start">Full history</Link>
         </div>
-
-        {/* Experience Cards */}
-        <div className="flex flex-col gap-4">
-          {preview.map((exp) => (
-            <div
-              key={exp.id}
-              className="bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center gap-4 border border-gray-100 hover:border-[var(--color-primary)] hover:shadow-sm transition-all"
-            >
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-[var(--color-surface)] flex items-center justify-center shrink-0">
-                <Briefcase size={20} className="text-[var(--color-primary)]" />
-              </div>
-
-              {/* Info */}
-              <div className="flex flex-col gap-1 flex-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="font-semibold text-[var(--color-text)]">
-                    {exp.role}
-                  </h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--color-surface)] text-[var(--color-text-muted)]">
-                    {exp.type}
-                  </span>
+        <ol className="relative flex flex-col gap-3.5">
+          <i aria-hidden="true" className="trace-line absolute bottom-2 left-[19px] top-2 w-0.5 md:left-[31px]" />
+          {latest.map((e, i) => (
+            <li key={e.id} className="grid grid-cols-[40px_1fr] items-start gap-2 md:grid-cols-[64px_1fr]">
+              <span className="grid place-items-center pt-6">
+                <i
+                  className={`block size-4 rounded-full ${i === 0 ? 'pulse' : ''}`}
+                  style={
+                    isCurrent(e.endDate)
+                      ? { background: i === 0 ? 'var(--color-accent)' : 'var(--color-primary)', boxShadow: `0 0 0 5px ${i === 0 ? 'var(--color-accent-soft)' : 'var(--color-primary-soft)'}` }
+                      : { background: 'var(--color-card)', border: '2px solid var(--color-primary)' }
+                  }
+                />
+              </span>
+              <article className="card flex flex-col gap-2.5">
+                <div className="flex flex-wrap justify-between gap-3">
+                  <div>
+                    <h3 className="font-heading text-[22px] font-bold leading-tight">{e.role}</h3>
+                    <p className="text-[15px] font-semibold text-[var(--color-primary)]">
+                      {e.company} · <span className="font-normal text-[var(--color-text-muted)]">{e.location}</span>
+                    </p>
+                  </div>
+                  <span className="font-mono text-[13px] text-[var(--color-text-muted)]">{formatRange(e.startDate, e.endDate)}</span>
                 </div>
-                <p className="text-sm text-[var(--color-primary)] font-medium">
-                  {exp.company} · {exp.location}
-                </p>
-                <p className="text-sm text-[var(--color-text-muted)] mt-1 leading-relaxed">
-                  {exp.description}
-                </p>
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-3 py-1 rounded-full border border-gray-200 text-[var(--color-text-muted)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Date */}
-              <div className="shrink-0 text-sm text-[var(--color-text-muted)] md:text-right">
-                {exp.startDate} — {exp.endDate}
-              </div>
-            </div>
+                <p className="text-[15px] text-[var(--color-text-muted)]">{e.description}</p>
+                <ul className="flex flex-wrap gap-1.5">
+                  {e.tags.slice(0, 5).map((t) => <li key={t} className="tag">{t}</li>)}
+                </ul>
+              </article>
+            </li>
           ))}
-        </div>
-
-        {/* Mobile Show More */}
-        <div className="mt-8 flex md:hidden justify-center">
-          <Link
-            href="/experience"
-            className="flex items-center gap-2 text-sm text-[var(--color-primary)] font-medium"
-          >
-            View All Experience <ArrowRight size={16} />
-          </Link>
-        </div>
-
+        </ol>
       </div>
     </section>
   )

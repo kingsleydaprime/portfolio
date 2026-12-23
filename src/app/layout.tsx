@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google'
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import { KEYWORDS, SITE_TITLE, SITE_URL } from "@/constants";
@@ -64,21 +64,27 @@ export const metadata: Metadata = {
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-sans',
+  variable: '--font-inter',
 })
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-heading',
+  style: ['normal', 'italic'],
+  variable: '--font-playfair',
+})
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
 })
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${inter.variable} ${playfair.variable} ${jetbrains.variable} h-full antialiased`}>
       <head>
         <meta name="google-site-verification" content="15UBHtKiHPbwXWuFU-k1TRejZjTK0nlRQGBFhdcI0h0" />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} min-h-full flex flex-col`}>
+      <body className="min-h-dvh flex flex-col">
         <Navbar />
         {children}
         <Footer />

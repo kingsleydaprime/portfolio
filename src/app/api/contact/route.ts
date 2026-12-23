@@ -3,7 +3,7 @@ import { Resend } from 'resend'
 import { EMAIL } from '@/constants'
 
 export async function POST(request: Request) {
-  const { name, email, message } = await request.json()
+  const { name, email, message, topic } = await request.json()
 
   if (!name || !email || !message) {
     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     from: 'Portfolio Contact Form <onboarding@resend.dev>',
     to: EMAIL,
     replyTo: email,
-    subject: `New portfolio message from ${name}`,
+    subject: `New portfolio message from ${name}${typeof topic === 'string' && topic ? ` · ${topic.slice(0, 40)}` : ''}`,
     text: `From: ${name} <${email}>\n\n${message}`,
   })
 

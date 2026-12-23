@@ -1,10 +1,8 @@
 'use client'
 
-import { useState, useMemo } from 'react'
-import { Search, X, SlidersHorizontal } from 'lucide-react'
-import { ExternalLink } from 'lucide-react'
-import { FaGithub } from 'react-icons/fa'
 import Image from 'next/image'
+import { useMemo, useState } from 'react'
+import { ArrowUpRight, Code2, Search, X } from 'lucide-react'
 
 type Project = {
   id: number
@@ -20,318 +18,131 @@ type Project = {
   featured: boolean
 }
 
-const types = ['Backend', 'Frontend', 'Full Stack', 'Mobile', 'DevOps', 'ML', 'Robotics', 'Cybersecurity', 'Library']
-const languages = ['TypeScript', 'Python', 'JavaScript', 'Go', 'C', 'C++', 'Java', 'Bash']
-const dates = ['2026', '2025', '2024', '2023', '2022']
+const FILTERS = ['All', 'Full Stack', 'Backend', 'Frontend', 'Mobile', 'Library', 'Systems', 'Robotics']
+
+/* Designed posters for projects that have no screenshot yet */
+const POSTERS: Record<string, string> = {
+  Arete: 'RANK  F  E  D  C  B  A  S\n      ▮▮▮▮▮▮▮▮▮▮▮▯▯▯  SSS\nquest.spiritual  ✓\nquest.physical   ✓\nquest.mental     …',
+  'BTP (Big Tech Prep)': 'coach> what does the loop\n       visit on pass two?\nyou>   every node left of mid\ncoach> good. and the cost?',
+  'Skeleton-Based Fall Detection': 'video → 13 joints → 1 s window\n\nt=2.0s  standing\nt=2.5s  falling   ▮▮▮▮▮▮▯\nt=3.0s  fall detected',
+  'HTTP Server from Scratch': '$ curl -i localhost:8080/\nHTTP/1.1 200 OK\nContent-Type: text/plain\n\nhello, prime.',
+  'ROS Navigation & Sensor Integration': '/cmd_vel\n  linear.x:  0.20\n  angular.z: -0.35\n/scan  → obstacle ahead',
+  'Project Management System': 'TODO      DOING     DONE\n▭ api     ▭ cache   ▭ auth\n▭ docs              ▭ dnd',
+  'NodeJS Database Backup Utility': '$ dbbackup --pg prod\n✓ dumped all tables\n✓ gzip → backups/prod.sql.gz',
+}
+
+const partNo = (i: number) => `P-${String(i + 1).padStart(2, '0')}`
 
 export default function ProjectsClient({ projects }: { projects: Project[] }) {
+  const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
-  const [selectedTypes, setSelectedTypes] = useState<string[]>([])
-  const [selectedLanguages, setSelectedLanguages] = useState<string[]>([])
-  const [selectedDate, setSelectedDate] = useState<string>('')
-  const [filterOpen, setFilterOpen] = useState(false)
 
-  const toggleFilter = (value: string, list: string[], setter: (v: string[]) => void) => {
-    setter(list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
-  }
+  const numbered = useMemo(() => projects.map((p, i) => ({ ...p, part: partNo(i) })), [projects])
+  const spotlight = numbered.find((p) => p.featured && p.image) ?? numbered[0]
 
-  const clearAll = () => {
-    setSearch('')
-    setSelectedTypes([])
-    setSelectedLanguages([])
-    setSelectedDate('')
-  }
+  const matchesFilter = (p: Project, f: string) => f === 'All' || p.type.includes(f)
+  const counts = Object.fromEntries(FILTERS.map((f) => [f, numbered.filter((p) => matchesFilter(p, f)).length]))
 
-  const activeFilterCount =
-    selectedTypes.length + selectedLanguages.length + (selectedDate ? 1 : 0)
-
-  const filtered = useMemo(() => {
-    return projects.filter((p) => {
-      const matchesSearch =
-        !search ||
-        p.title.toLowerCase().includes(search.toLowerCase()) ||
-        p.description.toLowerCase().includes(search.toLowerCase()) ||
-        p.tools.some((t) => t.toLowerCase().includes(search.toLowerCase()))
-
-      const matchesType =
-        !selectedTypes.length || selectedTypes.some((t) => p.type.includes(t))
-
-      const matchesLanguage =
-        !selectedLanguages.length || selectedLanguages.some((l) => p.language.includes(l))
-
-      const matchesDate = !selectedDate || p.date === selectedDate
-
-      return matchesSearch && matchesType && matchesLanguage && matchesDate
-    })
-  }, [projects, search, selectedTypes, selectedLanguages, selectedDate])
+  const list = numbered.filter((p) => {
+    if (p.id === spotlight.id && filter === 'All' && !search) return false
+    const q = search.trim().toLowerCase()
+    const matchesSearch =
+      !q || p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.tools.some((t) => t.toLowerCase().includes(q))
+    return matchesFilter(p, filter) && matchesSearch
+  })
 
   return (
-    <div className="flex flex-col gap-8">
-
-      {/* Search + Filter Bar */}
-      <div className="flex items-center gap-3">
-
-        {/* Search */}
-        <div className="relative flex-1">
-          <Search
-            size={18}
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]"
-          />
-          <input
-            type="text"
-            placeholder="Search projects, tools, technologies..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-12 pr-4 py-3.5 rounded-xl border border-gray-200 bg-white text-[var(--color-text)] placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)] transition-colors text-sm"
-          />
-          {search && (
-            <button
-              onClick={() => setSearch('')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
-            >
-              <X size={16} />
-            </button>
-          )}
-        </div>
-
-        {/* Filter Button */}
-        <button
-          onClick={() => setFilterOpen(!filterOpen)}
-          className={`relative flex items-center gap-2 px-4 py-3.5 rounded-xl border text-sm font-medium transition-colors shrink-0 ${
-            filterOpen || activeFilterCount > 0
-              ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-              : 'bg-white border-gray-200 text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
-          }`}
-        >
-          <SlidersHorizontal size={16} />
-          <span className="hidden sm:inline">Filters</span>
-          {activeFilterCount > 0 && (
-            <span className={`w-5 h-5 rounded-full text-xs flex items-center justify-center font-semibold ${
-              filterOpen
-                ? 'bg-white text-[var(--color-primary)]'
-                : 'bg-[var(--color-accent)] text-white'
-            }`}>
-              {activeFilterCount}
-            </span>
-          )}
-        </button>
-
-      </div>
-
-      {/* Filter Panel */}
-      {filterOpen && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-6 flex flex-col gap-6">
-
-          {/* Type Filter */}
-          <div className="flex flex-col gap-3">
-            <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-medium">
-              Type
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {types.map((type) => (
-                <button
-                  key={type}
-                  onClick={() => toggleFilter(type, selectedTypes, setSelectedTypes)}
-                  className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
-                    selectedTypes.includes(type)
-                      ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-                      : 'bg-white border-gray-200 text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
-                  }`}
-                >
-                  {type}
-                </button>
-              ))}
-            </div>
+    <>
+      {filter === 'All' && !search && (
+        <section className="pt-16 md:pt-20">
+          <div className="wrap">
+            <article className="grid overflow-hidden rounded-[28px] border border-[var(--color-line)] bg-[var(--color-card)] p-2.5 lg:grid-cols-[1.4fr_1fr]">
+              <div className="blueprint relative overflow-hidden rounded-[20px] bg-[var(--color-primary-deep)] px-6 pt-12 md:px-9">
+                <span className="anno absolute left-5 top-4 text-[var(--color-accent)]">Spotlight · {spotlight.part}</span>
+                <Image src={spotlight.image} alt={`${spotlight.title} screenshot`} width={1280} height={640} className="w-full rounded-t-[10px] shadow-[0_-10px_40px_-10px_oklch(0_0_0/.5)]" />
+              </div>
+              <div className="flex flex-col justify-center gap-4 p-6 md:p-8">
+                <div className="flex gap-1.5">{spotlight.type.map((t) => <span key={t} className="tag">{t}</span>)}<span className="tag">{spotlight.date}</span></div>
+                <h2 className="h-lg" style={{ fontSize: 'clamp(2rem, 3.4vw, 2.75rem)' }}>{spotlight.title}</h2>
+                <p className="text-[var(--color-text-muted)]">{spotlight.description}</p>
+                <ul className="flex flex-wrap gap-1.5">{spotlight.tools.map((t) => <li key={t} className="tag">{t}</li>)}</ul>
+                <div className="flex flex-wrap gap-2.5">
+                  {spotlight.liveUrl && (
+                    <a href={spotlight.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">Open live demo <ArrowUpRight size={18} strokeWidth={2} /></a>
+                  )}
+                  {spotlight.githubUrl && (
+                    <a href={spotlight.githubUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Code2 size={18} strokeWidth={2} /> Source</a>
+                  )}
+                </div>
+              </div>
+            </article>
           </div>
-
-          {/* Language Filter */}
-          <div className="flex flex-col gap-3">
-            <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-medium">
-              Language
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {languages.map((lang) => (
-                <button
-                  key={lang}
-                  onClick={() => toggleFilter(lang, selectedLanguages, setSelectedLanguages)}
-                  className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
-                    selectedLanguages.includes(lang)
-                      ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-                      : 'bg-white border-gray-200 text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
-                  }`}
-                >
-                  {lang}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Date Filter */}
-          <div className="flex flex-col gap-3">
-            <p className="text-xs uppercase tracking-widest text-[var(--color-text-muted)] font-medium">
-              Year
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {dates.map((date) => (
-                <button
-                  key={date}
-                  onClick={() => setSelectedDate(selectedDate === date ? '' : date)}
-                  className={`text-sm px-3 py-1.5 rounded-lg border transition-colors ${
-                    selectedDate === date
-                      ? 'bg-[var(--color-primary)] border-[var(--color-primary)] text-white'
-                      : 'bg-white border-gray-200 text-[var(--color-text)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]'
-                  }`}
-                >
-                  {date}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-            <button
-              onClick={clearAll}
-              className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors flex items-center gap-1.5"
-            >
-              <X size={14} /> Clear all
-            </button>
-            <button
-              onClick={() => setFilterOpen(false)}
-              className="px-4 py-2 bg-[var(--color-primary)] text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
-            >
-              Apply
-            </button>
-          </div>
-
-        </div>
+        </section>
       )}
 
-      {/* Results Count */}
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-[var(--color-text-muted)]">
-          Showing{' '}
-          <span className="font-semibold text-[var(--color-text)]">{filtered.length}</span>{' '}
-          project{filtered.length !== 1 ? 's' : ''}
-        </p>
-        {activeFilterCount > 0 && (
-          <button
-            onClick={clearAll}
-            className="text-sm text-[var(--color-primary)] hover:underline"
-          >
-            Clear filters
-          </button>
-        )}
-      </div>
-
-      {/* Projects Grid */}
-      {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project) => (
-            <div
-              key={project.id}
-              className="bg-white rounded-2xl flex flex-col border border-gray-100 hover:border-[var(--color-primary)] hover:shadow-sm transition-all group overflow-hidden"
-            >
-              {/* Image */}
-              {project.image ? (
-                <div className="relative w-full h-44 bg-[var(--color-surface)]">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="w-full h-44 bg-[var(--color-surface)] flex items-center justify-center">
-                  <span className="text-xs text-[var(--color-text-muted)] uppercase tracking-widest">
-                    {project.type[0]}
-                  </span>
-                </div>
-              )}
-
-              {/* Body */}
-              <div className="p-6 flex flex-col gap-4 flex-1">
-
-                {/* Type Tags */}
-                <div className="flex flex-wrap gap-2">
-                  {project.type.map((t) => (
-                    <span
-                      key={t}
-                      className="text-xs px-3 py-1 rounded-full bg-[var(--color-surface)] text-[var(--color-primary)] font-medium"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Title */}
-                <h3 className="font-heading text-xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary)] transition-colors">
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="text-sm text-[var(--color-text-muted)] leading-relaxed flex-1">
-                  {project.description}
-                </p>
-
-                {/* Tools */}
-                <div className="flex flex-wrap gap-2">
-                  {project.tools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="text-xs px-2 py-0.5 rounded border border-gray-200 text-[var(--color-text-muted)]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Links */}
-                <div className="flex items-center gap-3 pt-2 border-t border-gray-100">
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[var(--color-primary)] text-white text-xs font-medium hover:opacity-90 transition-opacity"
-                    >
-                      <ExternalLink size={12} /> Live Demo
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg border border-gray-200 text-[var(--color-text-muted)] text-xs font-medium hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors"
-                    >
-                      <FaGithub size={12} /> Source
-                    </a>
-                  )}
-                  <span className="ml-auto text-xs text-[var(--color-text-muted)]">
-                    {project.date}
-                  </span>
-                </div>
-
+      <section className="pb-24 pt-12 md:pb-28">
+        <div className="wrap flex flex-col gap-7">
+          <div className="sticky top-16 z-20 -mx-1 flex flex-wrap items-center justify-between gap-4 bg-[var(--color-background)]/90 px-1 py-3 backdrop-blur md:top-[72px]">
+            <div className="carousel-fade -mr-5 min-w-0 flex-1 sm:mr-0 sm:flex-none sm:[mask:none]">
+              <div role="group" aria-label="Filter projects" className="flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+                {FILTERS.filter((f) => counts[f] > 0).map((f) => (
+                  <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className="chip flex-none">
+                    {f} <span className="n">{counts[f]}</span>
+                  </button>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
-      ) : (
-        <div className="flex flex-col items-center justify-center py-24 gap-4">
-          <p className="text-[var(--color-text-muted)] text-lg font-heading">
-            No projects found.
-          </p>
-          <button
-            onClick={clearAll}
-            className="text-sm text-[var(--color-primary)] hover:underline"
-          >
-            Clear filters and try again
-          </button>
-        </div>
-      )}
+            <label className="flex h-11 w-full items-center gap-2.5 rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-card)] px-3.5 sm:w-auto sm:min-w-[260px]">
+              <Search size={18} strokeWidth={1.75} className="text-[var(--color-text-muted)]" />
+              <span className="sr-only">Search projects</span>
+              <input value={search} onChange={(e) => setSearch(e.target.value)} type="search" placeholder="Search by name or stack" className="flex-1 bg-transparent text-[15px] outline-none" />
+              {search && (
+                <button type="button" aria-label="Clear search" onClick={() => setSearch('')}><X size={16} strokeWidth={2} /></button>
+              )}
+            </label>
+          </div>
 
-    </div>
+          <p className="font-mono text-[13px] uppercase text-[var(--color-text-muted)]" aria-live="polite">
+            Showing {list.length + (filter === 'All' && !search ? 1 : 0)} of {projects.length}
+          </p>
+
+          {list.length === 0 ? (
+            <div className="rounded-3xl border-2 border-dashed border-[var(--color-line-strong)] p-12 text-center">
+              <p className="font-heading text-2xl font-bold">No part matches that.</p>
+              <button type="button" onClick={() => { setSearch(''); setFilter('All') }} className="btn btn-ghost mt-4">Reset filters</button>
+            </div>
+          ) : (
+            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {list.map((p) => (
+                <li key={p.id} className="flex flex-col rounded-3xl border border-[var(--color-line)] bg-[var(--color-card)] p-2 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_24px_40px_-28px_oklch(0.26_0.07_258/.55)]">
+                  <div className={`relative h-[200px] overflow-hidden rounded-2xl ${p.image ? 'bg-[var(--color-surface)]' : 'blueprint bg-[var(--color-primary-deep)]'}`}>
+                    {p.image ? (
+                      <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="(max-width: 768px) 95vw, 400px" className="object-cover object-top" />
+                    ) : (
+                      <pre aria-hidden="true" className="absolute inset-0 m-0 flex items-center whitespace-pre-wrap p-5 font-mono text-[13px] leading-[1.7] text-[oklch(0.95_0.01_95)]">
+                        {POSTERS[p.title] ?? p.tools.join('  ·  ')}
+                      </pre>
+                    )}
+                    <span className="absolute left-3 top-3 rounded-md bg-[oklch(0.26_0.07_258/.85)] px-2 py-1 font-mono text-[11px] text-[var(--color-accent)]">{p.part}</span>
+                  </div>
+                  <div className="flex flex-1 flex-col gap-2.5 px-3 pb-3 pt-4">
+                    <div className="flex justify-between gap-2"><span className="anno">{p.type.join(' · ')}</span><span className="font-mono text-xs text-[var(--color-text-muted)]">{p.date}</span></div>
+                    <h3 className="font-heading text-[23px] font-bold leading-tight">{p.title}</h3>
+                    <p className="flex-1 text-[14.5px] leading-relaxed text-[var(--color-text-muted)]">{p.description}</p>
+                    <ul className="flex flex-wrap gap-1.5">{p.tools.slice(0, 5).map((t) => <li key={t} className="tag">{t}</li>)}</ul>
+                    {(p.liveUrl || p.githubUrl) && (
+                      <div className="flex gap-4 border-t border-[var(--color-line)] pt-3 text-sm font-semibold">
+                        {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[var(--color-primary)] hover:underline">Live demo <ArrowUpRight size={16} strokeWidth={2} /></a>}
+                        {p.githubUrl && <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[var(--color-text-muted)] hover:underline">Source <Code2 size={16} strokeWidth={2} /></a>}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </>
   )
 }

@@ -1,146 +1,49 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
-import Image from 'next/image'
+import { useState } from 'react'
 import testimonials from '@/data/testimonials.json'
 
 export default function Testimonials() {
-  const [active, setActive] = useState(1)
-
-  const prev = () => setActive((i) => (i === 0 ? testimonials.length - 1 : i - 1))
-  const next = () => setActive((i) => (i === testimonials.length - 1 ? 0 : i + 1))
-
-  useEffect(() => {
-    const timer = setInterval(next, 5000)
-    return () => clearInterval(timer)
-  }, [active])
-
-  const getPosition = (index: number) => {
-    if (index === active) return 'center'
-    if (
-      index === (active - 1 + testimonials.length) % testimonials.length
-    ) return 'left'
-    if (index === (active + 1) % testimonials.length) return 'right'
-    return 'hidden'
-  }
+  const [active, setActive] = useState(0)
+  const t = testimonials[active]
 
   return (
-    <section id="testimonials" className="py-24 bg-[var(--color-background)] overflow-hidden">
-      <div className="max-w-6xl mx-auto px-6">
-
-        {/* Header */}
-        <div className="flex flex-col gap-2 mb-16 text-center">
-          <span className="text-sm uppercase tracking-widest text-[var(--color-accent)] font-medium">
-            Testimonials
-          </span>
-          <h2 className="font-heading text-4xl font-bold text-[var(--color-primary)]">
-            What People Say
-          </h2>
-        </div>
-
-        {/* Carousel */}
-        <div className="relative flex items-center justify-center gap-6 min-h-[320px]">
-
-          {/* Left Arrow */}
-          <button
-            onClick={prev}
-            className="absolute left-0 z-20 w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors shadow-sm"
-          >
-            <ChevronLeft size={18} />
-          </button>
-
-          {/* Cards */}
-<div className="flex items-center justify-center gap-6 w-full px-14">
-  {[-1, 0, 1].map((offset) => {
-    const index = (active + offset + testimonials.length) % testimonials.length
-    const t = testimonials[index]
-    const isCenter = offset === 0
-
-    return (
-      <div
-        key={t.id}
-        className={`
-          bg-white rounded-2xl border flex flex-col gap-4 transition-all duration-500
-          ${isCenter
-            ? 'p-8 border-[var(--color-primary)] shadow-md z-10 flex-1 opacity-100 scale-100'
-            : 'p-6 border-gray-100 shadow-sm flex-[0.75] opacity-50 scale-95 hidden md:flex'
-          }
-        `}
-      >
-        {/* Quote Icon */}
-        <Quote
-          size={24}
-          className={`${isCenter ? 'text-[var(--color-accent)]' : 'text-gray-300'}`}
-        />
-
-        {/* Quote Text */}
-        <p
-          className={`leading-relaxed flex-1 ${
-            isCenter
-              ? 'text-[var(--color-text)] text-base'
-              : 'text-[var(--color-text-muted)] text-sm'
-          }`}
-        >
-          "{t.quote}"
-        </p>
-
-        {/* Author */}
-        <div className="flex items-center gap-3 pt-4 border-t border-gray-100">
-          {t.image ? (
-            <div className="relative w-10 h-10 rounded-full overflow-hidden shrink-0">
-              <Image
-                src={t.image}
-                alt={t.name}
-                fill
-                className="object-cover"
-              />
-            </div>
-          ) : (
-            <div className="w-10 h-10 rounded-full bg-[var(--color-surface)] flex items-center justify-center shrink-0">
-              <span className="text-sm font-semibold text-[var(--color-primary)]">
-                {t.name.charAt(0)}
-              </span>
-            </div>
-          )}
-          <div>
-            <p className="text-sm font-semibold text-[var(--color-text)]">
-              {t.name}
-            </p>
-            <p className="text-xs text-[var(--color-text-muted)]">
-              {t.role}{t.company ? ` · ${t.company}` : ''}
-            </p>
+    <section id="testimonials" className="bg-[var(--color-surface)] py-20 md:py-28">
+      <div className="wrap grid items-start gap-14 lg:grid-cols-[1fr_2fr]">
+        <div className="flex flex-col gap-4">
+          <p className="eyebrow">Kind words</p>
+          <div role="tablist" aria-label="Testimonials" className="flex gap-2 overflow-x-auto lg:flex-col">
+            {testimonials.map((q, i) => (
+              <button
+                key={q.id}
+                type="button"
+                role="tab"
+                id={`tm-tab-${q.id}`}
+                aria-selected={active === i}
+                aria-controls="tm-panel"
+                onClick={() => setActive(i)}
+                className={`flex flex-none items-center gap-3 rounded-2xl border p-3 text-left transition-colors ${
+                  active === i ? 'border-[var(--color-line-strong)] bg-[var(--color-card)]' : 'border-transparent hover:bg-[var(--color-card)]/60'
+                }`}
+              >
+                <span className="grid size-10 flex-none place-items-center rounded-full bg-[var(--color-primary)] font-semibold text-white">{q.name[0]}</span>
+                <span className="flex flex-col">
+                  <b className="text-[15px]">{q.name}</b>
+                  <span className="text-[13px] text-[var(--color-text-muted)]">{[q.role, q.company].filter(Boolean).join(' · ')}</span>
+                </span>
+              </button>
+            ))}
           </div>
         </div>
-      </div>
-    )
-  })}
-</div>
-
-          {/* Right Arrow */}
-          <button
-            onClick={next}
-            className="absolute right-0 z-20 w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] transition-colors shadow-sm"
-          >
-            <ChevronRight size={18} />
-          </button>
-        </div>
-
-        {/* Dots */}
-        <div className="flex items-center justify-center gap-2 mt-10">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(i)}
-              className={`rounded-full transition-all duration-300 ${
-                i === active
-                  ? 'w-6 h-2 bg-[var(--color-primary)]'
-                  : 'w-2 h-2 bg-gray-300'
-              }`}
-            />
-          ))}
-        </div>
-
+        <figure id="tm-panel" role="tabpanel" aria-labelledby={`tm-tab-${t.id}`} className="relative m-0 pt-8">
+          <span aria-hidden="true" className="absolute -left-3 -top-12 font-heading text-[160px] leading-none text-[var(--color-accent)]">“</span>
+          <blockquote key={t.id} className="relative font-heading text-[clamp(1.4rem,2.6vw,2.2rem)] font-semibold leading-[1.35] animate-[kp-fade_.4s_ease]">
+            {t.quote}
+          </blockquote>
+          <figcaption className="mt-6 font-semibold">
+            {t.name} <span className="font-normal text-[var(--color-text-muted)]">· {[t.role, t.company].filter(Boolean).join(', ')}</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   )

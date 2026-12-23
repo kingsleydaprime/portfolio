@@ -1,7 +1,8 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { Download } from 'lucide-react'
 import { SITE_URL } from '@/constants'
 import { Metadata } from 'next'
-import Image from 'next/image'
-import { FaGithub, FaLinkedinIn, FaXTwitter, FaInstagram } from 'react-icons/fa6'
 
 export const metadata: Metadata = {
   title: 'About | kingsleydaprime',
@@ -23,211 +24,168 @@ export const metadata: Metadata = {
   },
 }
 
-const socials = [
-  { label: 'GitHub', href: 'https://github.com/kingsleydaprime', icon: FaGithub },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/kingsleydaprime', icon: FaLinkedinIn },
-  { label: 'X', href: 'https://x.com/kingsleydaprime', icon: FaXTwitter },
-  { label: 'Instagram', href: 'https://instagram.com/kingsleydaprime', icon: FaInstagram },
+const chapters = [
+  {
+    label: '01 · Origin',
+    lead: true,
+    text: 'I grew up fascinated by how things work, not just on the surface but at the level of systems. What makes a machine move. What makes software scale. What makes a person grow. That curiosity never went away. It found a home in engineering.',
+  },
+  {
+    label: '02 · UNILAG',
+    text: 'I am a Year 4 Systems Engineering student at the University of Lagos and a software engineer at Nextvibe, where I spent the last year building the entire backend for a social event platform from the ground up.',
+  },
+  {
+    label: '03 · Spectroniq',
+    text: 'Before that, I founded Spectroniq Limited, my own registered technology company, because I wanted to build products of my own and not just for others.',
+  },
+  {
+    label: '04 · Range',
+    text: 'Robotics, AI and machine learning, embedded systems, backend engineering and cybersecurity. The most interesting problems live where fields meet.',
+    chips: ['Robotics', 'AI / ML', 'Embedded', 'Backend', 'Security'],
+  },
+  {
+    label: '05 · Off the clock',
+    text: 'I host The Growth Podcast, run The Kaizen Project, serve as PRO for the Igbo Students Union at UNILAG, play music at church and write on Medium. A life built with intention, not by accident.',
+  },
 ]
 
 const values = [
-  {
-    title: 'Depth over surface',
-    description: 'I would rather understand one thing completely than know ten things halfway. This shows up in how I code, how I learn, and how I build relationships.',
-  },
-  {
-    title: 'Excellence as a standard',
-    description: 'Not perfectionism — excellence. Doing the work properly, caring about the details, and holding myself to a standard that does not depend on who is watching.',
-  },
-  {
-    title: 'Build to impact',
-    description: 'Every project I take on has to mean something. I am not interested in building things that do not matter. Tech is a tool — the question is always what you are building toward.',
-  },
-  {
-    title: 'Faith as foundation',
-    description: 'Everything I am and everything I am becoming is rooted in my faith. It is not separate from my work — it is the reason I work the way I do.',
-  },
+  { n: 'i.', title: 'Depth over surface', text: 'I would rather understand one thing completely than know ten things halfway.', tone: 'card' },
+  { n: 'ii.', title: 'Excellence as a standard', text: 'Not perfectionism. Doing the work properly, whether or not anyone is watching.', tone: 'navy' },
+  { n: 'iii.', title: 'Build to impact', text: 'Tech is a tool. The question is always what you are building toward.', tone: 'gold' },
+  { n: 'iv.', title: 'Faith as foundation', text: 'Not separate from my work. It is the reason I work the way I do.', tone: 'ink' },
 ]
 
+const toneClass: Record<string, string> = {
+  card: 'border border-[var(--color-line)] bg-[var(--color-card)]',
+  navy: 'on-dark',
+  gold: 'border border-[var(--color-line)] bg-[var(--color-accent-soft)]',
+  ink: 'bg-[var(--color-text)] text-[var(--color-background)]',
+}
+
 const currently = [
-  { label: 'Building', value: 'Systems programming projects in Go' },
-  { label: 'Learning', value: 'DevOps, AI/ML, and ethical hacking' },
-  { label: 'Reading', value: 'One book per month' },
-  { label: 'Running', value: 'The Kaizen Project & The Growth Podcast' },
-  { label: 'Based in', value: 'Lagos, Nigeria' },
+  ['BUILD', 'Systems programming projects in Go'],
+  ['LEARN', 'DevOps, AI/ML and ethical hacking'],
+  ['READ', 'One book per month'],
+  ['RUN', 'The Kaizen Project & The Growth Podcast'],
+  ['BASED', 'Lagos, Nigeria'],
 ]
+
+function CropMarks() {
+  const base = 'absolute size-[22px] border-[var(--color-accent)]'
+  return (
+    <>
+      <i aria-hidden="true" className={`${base} left-0 top-0 border-l-2 border-t-2`} />
+      <i aria-hidden="true" className={`${base} right-0 top-0 border-r-2 border-t-2`} />
+      <i aria-hidden="true" className={`${base} bottom-0 left-0 border-b-2 border-l-2`} />
+      <i aria-hidden="true" className={`${base} bottom-0 right-0 border-b-2 border-r-2`} />
+    </>
+  )
+}
 
 export default function AboutPage() {
   return (
     <main>
-
-      {/* Hero */}
-      <section className="bg-[var(--color-surface)] pt-32 pb-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col gap-4">
-            <span className="text-sm uppercase tracking-widest text-[var(--color-accent)] font-medium">
-              About Me
-            </span>
-            <h1 className="font-heading text-5xl md:text-6xl font-bold text-[var(--color-primary)] leading-tight">
-              The Person Behind <br className="hidden md:block" /> The Work
+      <header className="on-dark blueprint">
+        <div className="wrap grid items-end gap-12 pb-20 pt-14 md:pt-20 lg:grid-cols-[1.3fr_1fr]">
+          <div className="flex flex-col gap-5">
+            <p className="eyebrow">About · the long version</p>
+            <h1 className="h-xl" style={{ fontSize: 'clamp(3rem, 6.4vw, 5.75rem)' }}>
+              The person
+              <br />
+              behind <span className="italic text-[var(--color-accent)]">the work.</span>
             </h1>
           </div>
+          <div className="rounded-3xl border border-[var(--color-line-on-dark)] bg-white/[.07] p-7">
+            <p className="font-mono text-[13px] opacity-70">kingsley·da·prime /ˈkɪŋzli də praɪm/</p>
+            <div className="mt-3.5 flex gap-3">
+              <span className="font-mono text-[13px] text-[var(--color-accent)]">1.</span>
+              <p className="font-heading text-2xl font-semibold leading-snug">Accountable only to God and self.</p>
+            </div>
+            <div className="mt-2.5 flex gap-3">
+              <span className="font-mono text-[13px] text-[var(--color-accent)]">2.</span>
+              <p className="opacity-80">The standard I hold myself to, quietly and consistently, every day.</p>
+            </div>
+          </div>
         </div>
-      </section>
+      </header>
 
-      {/* Story Section */}
-      <section className="py-24 bg-[var(--color-background)]">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
-
-            {/* Image */}
-            <div className="relative">
-              <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden">
-                <Image
-                  src="/images/kingsley-about.png"
-                  alt="Kingsley Ihemelandu"
-                  fill
-                  sizes='(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
-                  className="object-cover"
-                />
+      <section className="py-20 md:py-28">
+        <div className="wrap grid items-start gap-16 lg:grid-cols-[1.35fr_1fr]">
+          <div>
+            <p className="eyebrow mb-4">My story, in five parts</p>
+            {chapters.map((c, i) => (
+              <div key={c.label} className={`grid gap-3 border-t border-[var(--color-line)] py-7 md:grid-cols-[110px_1fr] md:gap-6 ${i === chapters.length - 1 ? 'border-b' : ''}`}>
+                <span className="anno pt-1">{c.label}</span>
+                <div className="flex flex-col gap-3.5">
+                  <p className={c.lead ? 'font-heading text-2xl font-semibold leading-snug md:text-[26px]' : 'text-lg text-[var(--color-text-muted)]'}>{c.text}</p>
+                  {c.chips && (
+                    <ul className="flex flex-wrap gap-2">
+                      {c.chips.map((ch) => <li key={ch} className="chip cursor-default">{ch}</li>)}
+                    </ul>
+                  )}
+                </div>
               </div>
-              <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl bg-[var(--color-accent)] opacity-20 -z-10" />
-              <div className="absolute -top-4 -left-4 w-20 h-20 rounded-2xl bg-[var(--color-primary)] opacity-10 -z-10" />
+            ))}
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="/kingsley-ihemelandu-cv.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-ink"><Download size={18} strokeWidth={2} /> Download CV</a>
+              <Link href="/contact" className="btn btn-ghost">Say hello</Link>
             </div>
-
-            {/* Story */}
-            <div className="flex flex-col gap-6">
-              <h2 className="font-heading text-3xl font-bold text-[var(--color-primary)]">
-                My Story
-              </h2>
-              <div className="flex flex-col gap-4 text-[var(--color-text-muted)] leading-relaxed">
-                <p>
-                  I grew up fascinated by how things work — not just on the surface, but at the level of systems. What makes a machine move. What makes software scale. What makes a person grow. That curiosity never went away. It just found a home in engineering.
-                </p>
-                <p>
-                  I am currently a Year 4 Systems Engineering student at the University of Lagos, and a software engineer at Nextvibe — where I have spent the last year building the entire backend infrastructure for a social event platform from the ground up. Before that, I founded Spectroniq Limited, my own registered technology company, because I wanted to build products of my own and not just for others.
-                </p>
-                <p>
-                  My technical interests span robotics, AI and machine learning, embedded systems, backend engineering, and cybersecurity. I move across disciplines because I believe the most interesting problems live at the intersection of fields — and because I am genuinely curious about all of it.
-                </p>
-                <p>
-                  Outside of code, I host The Growth Podcast — conversations about tech, faith, personal development, and becoming. I run The Kaizen Project, a community impact initiative. I serve as Public Relations Officer for the Igbo Students Union at UNILAG. I play music at church. I write on Medium. I am building a life with intention, not by accident.
-                </p>
-                <p>
-                  The name kingsleydaprime is not random. Prime means accountable only to God and self. That is the standard I hold myself to — quietly, consistently, every day.
-                </p>
+          </div>
+          <div className="relative p-[18px] lg:sticky lg:top-28">
+            <CropMarks />
+            <div className="frame">
+              <div className="frame-inner relative aspect-[3/4]">
+                <Image src="/images/kingsley-about.png" alt="Kingsley Ihemelandu" fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover" />
               </div>
-
-              {/* Socials */}
-              <div className="flex items-center gap-5 mt-2">
-                {socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="text-[var(--color-text-muted)] hover:text-[var(--color-primary)] transition-colors"
-                  >
-                    <social.icon size={20} />
-                  </a>
-                ))}
-              </div>
-
-              {/* CV Button */}
-              <a
-                href="/kingsley-ihemelandu-cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-fit px-6 py-3 bg-[var(--color-primary)] text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
-              >
-                Download CV
-              </a>
             </div>
-
+            <div className="mt-3 flex justify-between"><span className="anno">Fig. 02</span><span className="anno">Lagos, Nigeria</span></div>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-24 bg-[var(--color-surface)]">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col gap-2 mb-12">
-            <span className="text-sm uppercase tracking-widest text-[var(--color-accent)] font-medium">
-              What I Stand For
-            </span>
-            <h2 className="font-heading text-4xl font-bold text-[var(--color-primary)]">
-              Values
-            </h2>
+      <section className="bg-[var(--color-surface)] py-20 md:py-28">
+        <div className="wrap flex flex-col gap-10">
+          <div className="flex flex-col gap-3.5">
+            <p className="eyebrow">What I stand for</p>
+            <h2 className="h-lg">Four rules I build by.</h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {values.map((value) => (
-              <div
-                key={value.title}
-                className="bg-white rounded-2xl p-6 flex flex-col gap-3 border border-gray-100 hover:border-[var(--color-primary)] hover:shadow-sm transition-all"
-              >
-                <h3 className="font-heading text-xl font-bold text-[var(--color-primary)]">
-                  {value.title}
-                </h3>
-                <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
-                  {value.description}
-                </p>
-              </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {values.map((v) => (
+              <article key={v.title} className={`flex flex-col justify-between gap-14 rounded-3xl p-6 ${toneClass[v.tone]}`}>
+                <span className={`font-heading text-6xl font-extrabold leading-none ${v.tone === 'card' ? 'text-[var(--color-primary)]' : v.tone === 'gold' ? 'text-[var(--color-accent-ink)]' : 'text-[var(--color-accent)]'}`}>{v.n}</span>
+                <div>
+                  <h3 className="font-heading text-2xl font-bold">{v.title}</h3>
+                  <p className="mt-2 text-[15px] opacity-80">{v.text}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Currently Section */}
-      <section className="py-24 bg-[var(--color-background)]">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col gap-2 mb-12">
-            <span className="text-sm uppercase tracking-widest text-[var(--color-accent)] font-medium">
-              Right Now
-            </span>
-            <h2 className="font-heading text-4xl font-bold text-[var(--color-primary)]">
-              Currently
-            </h2>
-            <p className="text-[var(--color-text-muted)] mt-2">
-              A snapshot of what I am focused on at this point in time.
-            </p>
+      <section className="py-20 md:py-28">
+        <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_1.5fr]">
+          <div className="flex flex-col gap-3.5">
+            <p className="eyebrow">Right now</p>
+            <h2 className="h-lg">Currently.</h2>
+            <p className="text-[var(--color-text-muted)]">A snapshot of this season, dated so it never goes stale.</p>
+            <p className="font-mono text-xs uppercase text-[var(--color-text-muted)]">Last updated · Nov 2026</p>
           </div>
-          <div className="flex flex-col gap-4 max-w-xl">
-            {currently.map((item) => (
-              <div
-                key={item.label}
-                className="flex items-start gap-4 py-4 border-b border-gray-100 last:border-0"
-              >
-                <span className="text-xs uppercase tracking-widest text-[var(--color-accent)] font-medium w-24 shrink-0 pt-0.5">
-                  {item.label}
-                </span>
-                <span className="text-sm text-[var(--color-text)] leading-relaxed">
-                  {item.value}
-                </span>
-              </div>
-            ))}
+          <div className="rounded-[28px] bg-[var(--color-primary-deep)] p-2.5 text-[oklch(0.97_0.01_95)]">
+            <dl className="rounded-[20px] border border-[var(--color-line-on-dark)] px-5 py-2 md:px-6">
+              {currently.map(([k, v], i) => (
+                <div key={k} className={`grid items-center gap-2 py-4 sm:grid-cols-[150px_1fr] sm:gap-4 ${i < currently.length - 1 ? 'border-b border-white/10' : ''}`}>
+                  <dt className="flap" aria-label={k}>
+                    {k.split('').map((l, j) => <span key={j} aria-hidden="true">{l}</span>)}
+                  </dt>
+                  <dd className="text-[17px]">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
       </section>
-
-      {/* CTA */}
-      <section className="py-24 bg-[var(--color-primary)]">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col items-center text-center gap-6">
-          <h2 className="font-heading text-4xl font-bold text-white">
-            Want to work together?
-          </h2>
-          <p className="text-white/70 max-w-md leading-relaxed">
-            Whether it is a project, a role, or just a conversation — I am open. Reach out and let's see what we can build.
-          </p>
-          <a
-            href="mailto:kingsleydaprime@gmail.com"
-            className="px-8 py-4 bg-[var(--color-accent)] text-white text-sm font-medium rounded-lg hover:opacity-90 transition-opacity"
-          >
-            Get In Touch
-          </a>
-        </div>
-      </section>
-
     </main>
   )
 }
